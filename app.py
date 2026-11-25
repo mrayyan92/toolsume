@@ -269,6 +269,13 @@ def llms_txt():
     return Response(content, mimetype="text/plain; charset=utf-8")
 
 
+# ================= REMOVE EMPTY LINES =================
+
+@app.route("/remove-empty-lines")
+def remove_empty_lines():
+    return render_template("tools/remove_empty_lines.html")
+
+
 # ================= SITEMAP =================
 
 @app.route("/sitemap.xml")
@@ -317,6 +324,7 @@ def sitemap():
         ("qr-generator", "0.8", "weekly"),
         ("qr-scanner", "0.7", "monthly"),
         ("word-counter", "0.7", "monthly"),
+        ("remove-empty-lines", "0.8", "weekly"),
         ("lorem-ipsum-generator", "0.7", "monthly"),
     ]
     lastmod = time.strftime("%Y-%m-%d", time.gmtime(os.path.getmtime(__file__)))
