@@ -59,42 +59,86 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How do I remove empty lines and extra spaces from text online?",
+      "name": "How to remove empty lines & extra spaces in Word / Microsoft Word?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Paste your text into the ToolSume Remove Empty Lines tool. Enable the options to Remove Empty Lines, Remove Extra Spaces, and Trim Line Edges. Your text is cleaned automatically and instantly in your browser with zero data sent to external servers."
+        "text": "In Microsoft Word, press Ctrl + H (Find and Replace). In 'Find what', type ^p^p and in 'Replace with', type ^p, then click Replace All. For an instant 1-click solution, paste your Word text into ToolSume's Remove Empty Lines tool, click Clean, and paste the cleaned text back into Word."
       }
     },
     {
       "@type": "Question",
-      "name": "How to remove empty lines and extra spaces in Word and Microsoft Word?",
+      "name": "How to remove empty lines & extra spaces in Excel?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In Microsoft Word, you can use Find and Replace (Ctrl + H) and replace ^p^p with ^p. However, for complex documents or multiple spaces, the easiest method is to copy the text into ToolSume's text cleaner, click Clean, and paste the clean text back into Word."
+        "text": "In Excel, use =TRIM(A1) to remove extra spaces. To remove blank rows, select your range, press F5 > Special > Blanks > OK, right-click and choose Delete > Entire Row. You can also paste your column cells into ToolSume to strip all empty lines and duplicate spaces instantly."
       }
     },
     {
       "@type": "Question",
-      "name": "How to remove empty lines and extra spaces in Excel and Google Sheets?",
+      "name": "How to remove empty lines & extra spaces in Google Docs?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In Excel or Google Sheets, copying table columns often introduces phantom blank lines and trailing spaces. Paste your table cells or text into ToolSume, enable Trim Edges and Remove Empty Lines, then paste clean rows directly back into your spreadsheet."
+        "text": "In Google Docs, press Ctrl + H, enable 'Match using regular expressions', find 
+
++ and replace with 
+. Alternatively, paste your document into ToolSume to normalize spaces and lines without breaking formatting."
       }
     },
     {
       "@type": "Question",
-      "name": "Why does copying text from a PDF create so many blank lines?",
+      "name": "How to remove empty lines & extra spaces in Google Sheets?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "PDF files store text with absolute layout coordinates rather than paragraph flows. When you copy text from a PDF, every visual line break and column boundary gets converted into hard newline characters (\\n\\n), creating unwanted blank lines. ToolSume instantly removes these extra breaks."
+        "text": "In Google Sheets, highlight your data and navigate to Data > Data cleanup > Trim whitespace. For multi-line cells with unwanted empty lines, paste the text into ToolSume's text cleaner and re-paste into your spreadsheet."
       }
     },
     {
       "@type": "Question",
-      "name": "Is my text data private when using ToolSume's Text Cleaner?",
+      "name": "How to remove empty lines & extra spaces in PDF?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, 100%. All whitespace, line break, and text cleaning runs client-side in your web browser using JavaScript. No text is ever uploaded, logged, or saved to any server."
+        "text": "When copying text from a PDF, hard line breaks are created for every visual line. Paste the PDF text into ToolSume, check 'Remove Empty Lines' and 'Join All Lines', and your text will be converted into clean, continuous paragraphs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How to remove empty lines & extra spaces in text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your raw text into ToolSume's online text cleaner. It automatically identifies all carriage returns (
+), non-breaking spaces, and empty lines, producing clean text in milliseconds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How to remove empty lines & extra spaces in a cell or table?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To clean text inside a spreadsheet or database cell, copy the cell contents into ToolSume, enable 'Trim Line Edges' and 'Remove Extra Spaces', then paste back into the table cell."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How to remove empty lines & extra spaces in HTML?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enable the 'Strip HTML Tags' option in ToolSume to remove <p>, <br>, and <div> tags while stripping empty lines and formatting whitespace."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How to remove empty lines & extra spaces in PowerPoint?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In PowerPoint slides, text box overflow is caused by trailing whitespace. Clean your bullet points in ToolSume before pasting to keep slides aligned perfectly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How to remove empty lines & extra spaces in Canva?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Canva, trailing spaces cause text boxes to expand unexpectedly. Paste your Canva captions or typography into ToolSume to trim whitespace before designing."
       }
     }
   ]
@@ -242,6 +286,60 @@
         <p>
             Web developers and technical writers frequently scrape or copy HTML tables and code blocks. Often, indentation tabs and multi-space gaps linger inside table cells (<code>&lt;td&gt;</code>) or preformatted blocks. ToolSume's <strong>Strip HTML Tags</strong> option allows you to extract raw text from HTML markup while stripping empty lines in a single automated step.
         </p>
+
+        
+        <!-- 12-Keyword Dedicated Section -->
+        <h2>Quick Guides: Remove Empty Lines & Extra Spaces by Application</h2>
+        <p>
+            Whether you are working in word processors, spreadsheets, graphic design tools, or web code, here are the exact methods to clean unwanted whitespace:
+        </p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:16px;margin:24px 0 32px;">
+            <div style="background:rgba(2,6,23,0.5);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px;">
+                <h3 style="margin:0 0 10px;font-size:17px;color:#60a5fa;"><i class="fa-solid fa-file-word" style="margin-right:8px;"></i> In Word / Microsoft Word</h3>
+                <p style="margin:0;font-size:14px;line-height:1.6;color:#cbd5e1;">Use <code>Ctrl + H</code>, search for <code>^p^p</code> and replace with <code>^p</code>. Alternatively, paste into ToolSume to eliminate all duplicate paragraph breaks in one click.</p>
+            </div>
+
+            <div style="background:rgba(2,6,23,0.5);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px;">
+                <h3 style="margin:0 0 10px;font-size:17px;color:#86efac;"><i class="fa-solid fa-file-excel" style="margin-right:8px;"></i> In Excel & Cells</h3>
+                <p style="margin:0;font-size:14px;line-height:1.6;color:#cbd5e1;">Use the Excel formula <code>=TRIM(CLEAN(A1))</code> or select blanks via <code>F5 > Special > Blanks</code> to delete empty table rows and cell spaces.</p>
+            </div>
+
+            <div style="background:rgba(2,6,23,0.5);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px;">
+                <h3 style="margin:0 0 10px;font-size:17px;color:#93c5fd;"><i class="fa-solid fa-file-lines" style="margin-right:8px;"></i> In Google Docs</h3>
+                <p style="margin:0;font-size:14px;line-height:1.6;color:#cbd5e1;">Open Find & Replace (<code>Ctrl + H</code>), enable regular expressions, and replace <code>\n\n+</code> with <code>\n</code> to collapse multi-line gaps.</p>
+            </div>
+
+            <div style="background:rgba(2,6,23,0.5);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px;">
+                <h3 style="margin:0 0 10px;font-size:17px;color:#34d399;"><i class="fa-solid fa-table-cells" style="margin-right:8px;"></i> In Google Sheets & Tables</h3>
+                <p style="margin:0;font-size:14px;line-height:1.6;color:#cbd5e1;">Navigate to <em>Data > Data cleanup > Trim whitespace</em> to strip leading/trailing spaces across entire table columns.</p>
+            </div>
+
+            <div style="background:rgba(2,6,23,0.5);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px;">
+                <h3 style="margin:0 0 10px;font-size:17px;color:#f87171;"><i class="fa-solid fa-file-pdf" style="margin-right:8px;"></i> In PDF Documents</h3>
+                <p style="margin:0;font-size:14px;line-height:1.6;color:#cbd5e1;">Copying text from a PDF breaks sentences into individual lines. Paste your PDF extract into ToolSume with "Join All Lines" enabled to reassemble full paragraphs.</p>
+            </div>
+
+            <div style="background:rgba(2,6,23,0.5);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px;">
+                <h3 style="margin:0 0 10px;font-size:17px;color:#fbbf24;"><i class="fa-solid fa-font" style="margin-right:8px;"></i> In Raw Text</h3>
+                <p style="margin:0;font-size:14px;line-height:1.6;color:#cbd5e1;">Instantly clean non-breaking spaces (<code>&nbsp;</code>), tab indents, and phantom line feeds across any plain text buffer.</p>
+            </div>
+
+            <div style="background:rgba(2,6,23,0.5);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px;">
+                <h3 style="margin:0 0 10px;font-size:17px;color:#c084fc;"><i class="fa-solid fa-code" style="margin-right:8px;"></i> In HTML Code</h3>
+                <p style="margin:0;font-size:14px;line-height:1.6;color:#cbd5e1;">Toggle "Strip HTML Tags" to remove tags like <code>&lt;br&gt;</code>, <code>&lt;p&gt;</code>, and <code>&lt;div&gt;</code> while stripping redundant spaces from scraped code.</p>
+            </div>
+
+            <div style="background:rgba(2,6,23,0.5);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px;">
+                <h3 style="margin:0 0 10px;font-size:17px;color:#fb923c;"><i class="fa-solid fa-file-powerpoint" style="margin-right:8px;"></i> In PowerPoint Slides</h3>
+                <p style="margin:0;font-size:14px;line-height:1.6;color:#cbd5e1;">Clean bullet point copy in ToolSume to eliminate slide overflow, awkward text wrapping, and spacing mismatches.</p>
+            </div>
+
+            <div style="background:rgba(2,6,23,0.5);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px;">
+                <h3 style="margin:0 0 10px;font-size:17px;color:#38bdf8;"><i class="fa-solid fa-palette" style="margin-right:8px;"></i> In Canva Designs</h3>
+                <p style="margin:0;font-size:14px;line-height:1.6;color:#cbd5e1;">Trim leading and trailing spaces from social media copy to ensure Canva's bounding boxes fit your graphics tightly.</p>
+            </div>
+        </div>
 
         <h2>Frequently Asked Questions (FAQ)</h2>
         <div class="faq-list" style="margin-top:24px;">
