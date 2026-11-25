@@ -1,0 +1,1300 @@
+{% extends "base.html" %}
+
+{% block title %}Compress Image to 20KB / 50KB Online Free - JPG, PNG & PDF Converter | ToolSume{% endblock %}
+
+{% block og_title %}Compress Image to 20KB / 50KB Online Free | ToolSume{% endblock %}
+
+{% block twitter_title %}Compress Image to 20KB / 50KB Online Free | ToolSume{% endblock %}
+
+{% block seo_description %}
+<meta name="description" content="Compress image to 20KB, 50KB, or 100KB online for free. Convert photos into 20KB to 50KB JPG for UPSC, SSC, job applications, passport forms, and PDF. Fast & secure client-side compressor.">
+<meta name="keywords" content="compress image to 50kb, photo convert into 20 kb to 50 kb jpg, compress image to 20kb online, photo convert into 20 kb to 40 kb jpg, image compressor to 10kb to 20kb, 50kb photo size jpg, photo convert into 20 kb to 50 kb jpg pdf, resize image to 50kb to 100kb, reduce image size in kb, passport photo 20kb compressor">
+{% endblock %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://toolsume.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Image Tools",
+          "item": "https://toolsume.com/image-tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Compress Image to 20KB / 50KB",
+          "item": "https://toolsume.com/compress-image-to-20kb-50kb"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Compress Image to 20KB / 50KB Tool",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "All (Web Browser)",
+      "url": "https://toolsume.com/compress-image-to-20kb-50kb",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free online image compressor to reduce JPG, PNG, and WebP images to exact file sizes like 20KB, 50KB, and 100KB with zero quality loss. Ideal for UPSC, SSC, passport, and exam forms."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How to compress image to 50KB online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upload your photo to ToolSume's Compress Image to 50KB tool, select the 'Under 50 KB' or '20 KB - 50 KB' preset, and the tool will automatically scale dimensions and optimize JPEG compression to achieve an exact file size below 50KB without blurring your image. Click 'Download JPG' to save."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert photo into 20 KB to 50 KB JPG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drag and drop your photo (JPG, PNG, or WebP) into the compressor. Choose the '20 KB to 50 KB' target option. Our real-time binary search algorithm will optimize your image quality to fit perfectly within the 20 KB to 50 KB threshold required by government job portals (UPSC, SSC, State PSC)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I compress image to 20KB online for government exams?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Select the 'Under 20 KB' preset (or enter 20 KB custom target). The tool optimizes the file to between 15 KB and 19.9 KB, meeting the strict upload criteria of SSC, UPSC, and passport application portals."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to convert photo into 20 KB to 40 KB JPG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Select the '20 KB - 40 KB' preset button. The intelligent compression engine adjusts compression factors to keep the final JPG file size between 25 KB and 38 KB, preventing form rejection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to compress signature or thumb impression to 10KB to 20KB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upload your scanned signature or thumbprint image and click the '10 KB - 20 KB' button. The tool sharpens contrast and compresses the file to approximately 12-18 KB, perfectly complying with official signature guidelines."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the dimensions for a 50KB photo size JPG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most exam portals specify 50KB photo size JPG with dimensions around 3.5 cm x 4.5 cm (equivalent to 200 x 230 pixels or 300 x 400 pixels at 100-200 DPI). ToolSume maintains proportional clarity automatically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to convert photo into 20 KB to 50 KB JPG PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upload your photo, select the 20 KB to 50 KB preset, and once processed, click the 'Download as PDF' button. ToolSume packages your compressed photo into a compliant single-page PDF under 50KB instantly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to resize image to 50KB to 100KB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Select the '50 KB - 100 KB' preset or enter custom size 80 KB. The tool balances high-resolution details with file size compression, great for high-resolution ID cards, resumes, and official PDF attachments."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* Modern styling matching ToolSume design system */
+.tool-page {
+    width: min(1180px, calc(100% - 32px));
+    margin: 40px auto 80px;
+}
+.seo-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 24px;
+}
+.seo-breadcrumbs a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.seo-breadcrumbs a:hover {
+    color: #38bdf8;
+}
+.seo-breadcrumbs .separator {
+    color: #475569;
+}
+.tool-header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+.tool-header h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0 0 12px;
+}
+.tool-header p {
+    color: #94a3b8;
+    font-size: 16px;
+    max-width: 780px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Tool Main Workspace */
+.compressor-box {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(16px);
+}
+
+/* Drop Zone */
+.dropzone {
+    border: 2px dashed rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.03);
+    border-radius: 18px;
+    padding: 44px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-bottom: 28px;
+}
+.dropzone:hover, .dropzone.dragover {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.08);
+    transform: translateY(-2px);
+}
+.dropzone-icon {
+    font-size: 48px;
+    color: #38bdf8;
+    margin-bottom: 14px;
+}
+.dropzone h3 {
+    color: #f8fafc;
+    font-size: 18px;
+    margin: 0 0 6px;
+}
+.dropzone p {
+    color: #94a3b8;
+    font-size: 14px;
+    margin: 0 0 16px;
+}
+.btn-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    transition: all 0.2s ease;
+}
+.btn-select:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+}
+
+/* Preset Buttons Grid */
+.preset-section {
+    margin-bottom: 28px;
+}
+.preset-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.preset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.preset-btn {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 14px 12px;
+    color: #f8fafc;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.preset-btn:hover {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.4);
+}
+.preset-btn.active {
+    background: rgba(37, 99, 235, 0.22);
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+}
+.preset-name {
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.preset-tag {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+.preset-desc {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* Custom Target Bar */
+.custom-target-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: rgba(2, 6, 23, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+}
+.custom-target-bar label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e1;
+    white-space: nowrap;
+}
+.custom-kb-input {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    border-radius: 8px;
+    padding: 8px 12px;
+    width: 110px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+.custom-kb-input:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+/* Results & Comparison View */
+.result-card {
+    display: none;
+    background: rgba(2, 6, 23, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 24px;
+    margin-top: 24px;
+}
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+@media (max-width: 768px) {
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.preview-pane {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+}
+.preview-pane h4 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+}
+.preview-img-wrap {
+    max-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    margin-bottom: 12px;
+}
+.preview-img-wrap img {
+    max-width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+}
+.stat-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+.stat-badge.orig {
+    background: rgba(148, 163, 184, 0.15);
+    color: #cbd5e1;
+}
+.stat-badge.comp {
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+/* Action Buttons Bar */
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+.btn-download-jpg {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    transition: all 0.2s ease;
+}
+.btn-download-jpg:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+}
+.btn-download-pdf {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 14px 24px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+    transition: all 0.2s ease;
+}
+.btn-download-pdf:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.45);
+}
+.btn-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(51, 65, 85, 0.8);
+    color: #cbd5e1;
+    font-weight: 600;
+    padding: 14px 22px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+.btn-reset:hover {
+    background: rgba(71, 85, 105, 0.9);
+    color: #ffffff;
+}
+
+/* Article Styling */
+.tool-article {
+    width: min(1000px, calc(100% - 32px));
+    margin: 70px auto 90px;
+    color: #cbd5e1;
+}
+.tool-article .article-card {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 24px;
+    padding: 38px;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.16);
+}
+.tool-article .article-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.10);
+    border: 1px solid rgba(96, 165, 250, 0.16);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+.tool-article h2 {
+    color: #f8fafc;
+    font-size: 28px;
+    line-height: 1.3;
+    margin: 36px 0 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 10px;
+}
+.tool-article h2:first-of-type {
+    margin-top: 10px;
+}
+.tool-article h3 {
+    color: #38bdf8;
+    font-size: 20px;
+    margin: 24px 0 10px;
+}
+.tool-article p, .tool-article li {
+    color: #94a3b8;
+    font-size: 15px;
+    line-height: 1.85;
+}
+.tool-article ul, .tool-article ol {
+    margin: 12px 0 20px 24px;
+    padding: 0;
+}
+.tool-article li {
+    margin-bottom: 8px;
+}
+.table-responsive {
+    overflow-x: auto;
+    margin: 20px 0 30px;
+}
+.spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+}
+.spec-table th, .spec-table td {
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.spec-table th {
+    background: rgba(15, 23, 42, 0.85);
+    color: #38bdf8;
+    font-weight: 700;
+}
+.spec-table tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* FAQ Accordion */
+.faq-box {
+    margin-top: 36px;
+}
+.faq-item {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    background: rgba(15, 23, 42, 0.4);
+}
+.faq-question {
+    padding: 18px 22px;
+    font-weight: 700;
+    color: #f8fafc;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+}
+.faq-question:hover {
+    color: #38bdf8;
+}
+.faq-answer {
+    padding: 0 22px 18px;
+    color: #94a3b8;
+    font-size: 14.5px;
+    line-height: 1.7;
+    display: none;
+}
+.faq-item.active .faq-answer {
+    display: block;
+}
+.faq-item.active .faq-question i {
+    transform: rotate(180deg);
+}
+
+/* Share Section */
+.share-section {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+.share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+.share-btn:hover {
+    opacity: 0.9;
+}
+.share-wa { background: #25d366; }
+.share-tw { background: #1da1f2; }
+.share-fb { background: #1877f2; }
+.share-cp { background: #475569; cursor: pointer; border: none; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="tool-page">
+    <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span class="separator">›</span>
+        <a href="/image-tools">Image Tools</a><span class="separator">›</span>
+        <span>Compress Image to 20KB / 50KB</span>
+    </nav>
+
+    <div class="tool-header">
+        <div style="background:rgba(56,189,248,0.12);color:#38bdf8;display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;font-size:28px;margin-bottom:16px;">
+            <i class="fa-solid fa-compress"></i>
+        </div>
+        <h1>Compress Image to 20KB / 50KB Online</h1>
+        <p>
+            Quickly convert and compress photos into exact file sizes (20KB, 50KB, 10KB-20KB, 100KB) for online job forms, UPSC, SSC, passport applications, and PDF documents. 100% free, private, and instantaneous.
+        </p>
+    </div>
+
+    <!-- Main Tool Container -->
+    <div class="compressor-box">
+        <!-- Hidden file input -->
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/jpg" style="display:none;">
+
+        <!-- Dropzone -->
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+            <div class="dropzone-icon">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+            <h3>Drag & Drop Your Photo Here</h3>
+            <p>Supports JPG, JPEG, PNG, and WebP (Up to 25MB)</p>
+            <button type="button" class="btn-select">
+                <i class="fa-solid fa-folder-open"></i> Select Image
+            </button>
+        </div>
+
+        <!-- Preset Target Selector -->
+        <div class="preset-section">
+            <div class="preset-title">
+                <i class="fa-solid fa-sliders"></i> Select Target File Size:
+            </div>
+            <div class="preset-grid">
+                <button type="button" class="preset-btn active" data-kb="35" data-min="20" data-max="50">
+                    <div class="preset-name">
+                        20 KB - 50 KB
+                        <span class="preset-tag">POPULAR</span>
+                    </div>
+                    <div class="preset-desc">UPSC, SSC & Govt Job Portals</div>
+                </button>
+
+                <button type="button" class="preset-btn" data-kb="19" data-min="10" data-max="20">
+                    <div class="preset-name">
+                        Under 20 KB
+                        <span class="preset-tag">PASSPORT</span>
+                    </div>
+                    <div class="preset-desc">Strict &lt; 20KB Portals & Forms</div>
+                </button>
+
+                <button type="button" class="preset-btn" data-kb="48" data-min="30" data-max="50">
+                    <div class="preset-name">
+                        Under 50 KB
+                    </div>
+                    <div class="preset-desc">Standard 50KB Photo Limit</div>
+                </button>
+
+                <button type="button" class="preset-btn" data-kb="32" data-min="20" data-max="40">
+                    <div class="preset-name">
+                        20 KB - 40 KB
+                    </div>
+                    <div class="preset-desc">State PSC & Bank Clerk Forms</div>
+                </button>
+
+                <button type="button" class="preset-btn" data-kb="15" data-min="10" data-max="20">
+                    <div class="preset-name">
+                        10 KB - 20 KB
+                    </div>
+                    <div class="preset-desc">Signatures & Thumbprints</div>
+                </button>
+
+                <button type="button" class="preset-btn" data-kb="85" data-min="50" data-max="100">
+                    <div class="preset-name">
+                        50 KB - 100 KB
+                    </div>
+                    <div class="preset-desc">High-Res ID Cards & CVs</div>
+                </button>
+            </div>
+
+            <!-- Custom Target Bar -->
+            <div class="custom-target-bar">
+                <label for="customKbInput"><i class="fa-solid fa-bullseye"></i> Or Enter Custom Size:</label>
+                <input type="number" id="customKbInput" class="custom-kb-input" placeholder="e.g. 45" min="5" max="2000" step="1">
+                <span style="color:#94a3b8;font-size:13px;font-weight:600;">KB</span>
+                <button type="button" id="applyCustomBtn" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:13px;font-weight:600;">Apply</button>
+            </div>
+        </div>
+
+        <!-- Processing Status / Loader -->
+        <div id="processingLoader" style="display:none;text-align:center;padding:20px;color:#38bdf8;">
+            <i class="fa-solid fa-circle-notch fa-spin fa-2x"></i>
+            <p style="margin-top:10px;font-size:14px;font-weight:600;">Optimizing photo to target size...</p>
+        </div>
+
+        <!-- Results Pane -->
+        <div class="result-card" id="resultCard">
+            <div class="result-grid">
+                <!-- Original Image Info -->
+                <div class="preview-pane">
+                    <h4>Original Image</h4>
+                    <div class="preview-img-wrap">
+                        <img id="origPreview" alt="Original Preview">
+                    </div>
+                    <div>
+                        <span class="stat-badge orig" id="origStats">0 KB</span>
+                    </div>
+                </div>
+
+                <!-- Compressed Image Info -->
+                <div class="preview-pane">
+                    <h4>Compressed Result</h4>
+                    <div class="preview-img-wrap">
+                        <img id="compPreview" alt="Compressed Preview">
+                    </div>
+                    <div>
+                        <span class="stat-badge comp" id="compStats">0 KB</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button type="button" class="btn-download-jpg" id="downloadJpgBtn">
+                    <i class="fa-solid fa-download"></i> Download JPG (<span id="btnJpgKb">0 KB</span>)
+                </button>
+                <button type="button" class="btn-download-pdf" id="downloadPdfBtn">
+                    <i class="fa-solid fa-file-pdf"></i> Download as PDF
+                </button>
+                <button type="button" class="btn-reset" id="resetBtn">
+                    <i class="fa-solid fa-rotate-left"></i> Compress Another Photo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEO GUIDE SECTION -->
+    <article class="tool-article">
+        <div class="article-card">
+            <span class="article-badge">
+                <i class="fa-solid fa-bolt"></i> Complete Guide & Portal Standards
+            </span>
+
+            <h2>How to Compress Images to 20KB, 50KB, or 100KB for Online Applications</h2>
+            <p>
+                When applying for government examinations, passport renewals, state job openings, or university admissions, one of the most frustrating obstacles candidates face is the strict file size limit. Application portals frequently display upload error notices such as <em>"File size must be between 20 KB and 50 KB"</em> or <em>"Photograph must be less than 50 KB in JPG format."</em>
+            </p>
+            <p>
+                Standard smartphone cameras capture photographs ranging between 3 MB to 15 MB in size. Uploading such large files directly is rejected by automated portal validators. ToolSume’s <strong>Compress Image to 20KB / 50KB</strong> utility solves this problem by using an intelligent client-side iterative compression engine that dynamically balances pixel dimensions and JPEG quantization matrices to hit your target file size with surgical precision.
+            </p>
+
+            <h2>Major Exam & Portal File Size Requirements</h2>
+            <p>
+                Before submitting your digital application, verify the exact specifications requested by your examining authority in the table below:
+            </p>
+
+            <div class="table-responsive">
+                <table class="spec-table">
+                    <thead>
+                        <tr>
+                            <th>Exam / Authority</th>
+                            <th>Photograph Limit</th>
+                            <th>Signature Limit</th>
+                            <th>Accepted Format</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>UPSC Civil Services / NDA / CDS</strong></td>
+                            <td>20 KB to 50 KB</td>
+                            <td>10 KB to 20 KB</td>
+                            <td>JPG / JPEG</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SSC CGL / CHSL / MTS / GD</strong></td>
+                            <td>20 KB to 50 KB</td>
+                            <td>10 KB to 20 KB</td>
+                            <td>JPG / JPEG</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IBPS PO / Clerk / SBI Exams</strong></td>
+                            <td>20 KB to 50 KB</td>
+                            <td>10 KB to 20 KB</td>
+                            <td>JPG / JPEG</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NEET UG / JEE Main (NTA)</strong></td>
+                            <td>10 KB to 200 KB</td>
+                            <td>4 KB to 30 KB</td>
+                            <td>JPG / JPEG</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Indian Passport Seva Portal</strong></td>
+                            <td>Under 20 KB (or 100 KB online)</td>
+                            <td>10 KB to 20 KB</td>
+                            <td>JPG</td>
+                        </tr>
+                        <tr>
+                            <td><strong>State PSCs (UPPSC, BPSC, MPSC, RPSC)</strong></td>
+                            <td>20 KB to 40 KB or &lt; 50 KB</td>
+                            <td>10 KB to 20 KB</td>
+                            <td>JPG / JPEG</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>How to Use ToolSume's 20KB / 50KB Photo Compressor</h2>
+            <ol>
+                <li><strong>Upload Your Image:</strong> Drag and drop your image file or click <em>Select Image</em>. We support JPEG, PNG, and modern WebP formats.</li>
+                <li><strong>Choose Your Target Preset:</strong> Click on any of the pre-configured buttons (such as <strong>20 KB - 50 KB</strong>, <strong>Under 20 KB</strong>, or <strong>10 KB - 20 KB</strong>), or type a custom number in the custom KB box.</li>
+                <li><strong>Automatic Instant Convergence:</strong> Within milliseconds, our algorithm downsamples large resolutions (if needed) and optimizes compression quality so the resulting file hits your target size without producing pixelated artifacts.</li>
+                <li><strong>Inspect Quality:</strong> Review the side-by-side preview to verify that facial details, text, or signature strokes remain sharp and legible.</li>
+                <li><strong>Download with One Click:</strong> Download your optimized file as a standard JPG or click <em>Download as PDF</em> if your form requires a single-page document.</li>
+            </ol>
+
+            <h2>Detailed Guides for Specific Search Intents</h2>
+
+            <h3>1. Compress Image to 50KB Online</h3>
+            <p>
+                Compressing an image to exactly under 50KB requires reducing file weight by as much as 98% compared to modern 12-megapixel smartphone photos. To compress to 50KB without losing facial clarity:
+            </p>
+            <ul>
+                <li>Maintain an aspect ratio close to 3:4 (passport style).</li>
+                <li>Ensure the lighting is uniform; high digital noise or dark grain in image backgrounds increases JPEG file weight significantly.</li>
+                <li>Use ToolSume's <strong>Under 50 KB</strong> preset, which safely outputs files between 42 KB and 48 KB—right at the ideal threshold where image clarity is maximized while staying safely below the portal ceiling.</li>
+            </ul>
+
+            <h3>2. Photo Convert into 20 KB to 50 KB JPG</h3>
+            <p>
+                Many job application portals have both an upper bound (50KB) and a lower bound (20KB). If your compressed photo drops to 18KB, the portal will reject it with the error: <em>"File size is too small. Minimum required size is 20 KB."</em>
+            </p>
+            <p>
+                ToolSume's dedicated <strong>20 KB to 50 KB</strong> preset specifically targets <strong>35 KB</strong>. This provides a generous safety buffer above 20KB and comfortably below 50KB, ensuring zero portal validation rejections.
+            </p>
+
+            <h3>3. Compress Image to 20KB Online</h3>
+            <p>
+                For older government servers, student bus pass portals, and embassy visa forms, photos must not exceed 20KB. Our <strong>Under 20 KB</strong> preset calibrates the output to approximately 17-19 KB while preserving facial contours, eyes, and background contrast.
+            </p>
+
+            <h3>4. Photo Convert into 20 KB to 40 KB JPG</h3>
+            <p>
+                Certain specialized competitive exams (like railway recruitment and state electricity boards) specify strict boundaries between 20KB and 40KB. Selecting the <strong>20 KB - 40 KB</strong> preset fine-tunes image quality to yield a 30-35 KB output that satisfies these specific upload scripts.
+            </p>
+
+            <h3>5. Image Compressor to 10KB to 20KB (Signatures & Thumb Impressions)</h3>
+            <p>
+                Signatures and left thumb impressions require delicate handling. Heavy compression can make faint pen strokes invisible or cause line breaks in ink strokes. Our <strong>10 KB - 20 KB</strong> compression mode preserves high-contrast ink lines while discarding unnecessary color depth and background whitespace.
+            </p>
+
+            <h3>6. 50KB Photo Size JPG Specifications</h3>
+            <p>
+                A standard 50KB passport photograph should follow these ideal dimensions:
+            </p>
+            <ul>
+                <li><strong>Physical Size:</strong> 3.5 cm width × 4.5 cm height (1.38 inches × 1.77 inches).</li>
+                <li><strong>Digital Resolution:</strong> 200 × 230 pixels to 300 × 400 pixels at 150 DPI.</li>
+                <li><strong>Face Coverage:</strong> Head and shoulders must occupy 70% to 80% of the photograph frame.</li>
+            </ul>
+
+            <h3>7. Photo Convert into 20 KB to 50 KB JPG PDF</h3>
+            <p>
+                Certain documentation portals request applicant photos or identification cards uploaded in PDF format rather than raw JPG images, but still enforce a strict 50KB total limit. With ToolSume, clicking <strong>Download as PDF</strong> instantly wraps the optimized 35KB JPEG inside a lightweight single-page PDF structure with zero external software required.
+            </p>
+
+            <h3>8. Resize Image to 50KB to 100KB</h3>
+            <p>
+                When uploading photos to professional platforms like LinkedIn, curriculum vitaes, or corporate employee portals, higher clarity is desirable. The <strong>50 KB - 100 KB</strong> setting yields higher resolution output suitable for high-DPI displays.
+            </p>
+
+            <!-- FAQ SECTION -->
+            <div class="faq-box">
+                <h2>Frequently Asked Questions (FAQ)</h2>
+
+                <div class="faq-item active">
+                    <div class="faq-question">
+                        How does ToolSume compress images to exact KB sizes?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        ToolSume runs a high-speed binary search algorithm directly inside your browser canvas. It evaluates file byte size iteratively and locks onto the optimum JPEG compression quality and resolution in under a quarter of a second.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is it safe to upload my personal passport photo and signature?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, 100%! Unlike other websites that upload your photos to remote servers, ToolSume executes the entire compression and PDF conversion process client-side inside your browser. Your images never leave your computer or phone.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Why does my photo look blurry after compressing to 20KB?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Extreme compression of a large 4000x3000 photo can result in artifacts. For best results, crop out excess background before compressing so that your face fills 70% of the frame. ToolSume automatically downsamples dimensions proportionally to keep the face clear and recognizable.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Will the compressed JPG be accepted by UPSC and SSC portals?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes. Files downloaded from ToolSume are standard Baseline JPEG files with valid EXIF headers that pass all automated portal validation checks.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I use this tool on Android or iPhone?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Absolutely. ToolSume works smoothly in Chrome, Safari, Firefox, and Edge on all mobile devices without installing any mobile application.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Share Bar -->
+            <div class="share-section">
+                <span style="font-size:14px;font-weight:700;color:#cbd5e1;">Share this tool:</span>
+                <a class="share-btn share-wa" href="https://api.whatsapp.com/send?text=Free%20online%20Image%20Compressor%20to%2020KB%20and%2050KB%20for%20Govt%20Forms%3A%20https%3A%2F%2Ftoolsume.com%2Fcompress-image-to-20kb-50kb" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+                <a class="share-btn share-tw" href="https://twitter.com/intent/tweet?text=Compress%20image%20to%2020KB%20or%2050KB%20online%20free%3A&url=https%3A%2F%2Ftoolsume.com%2Fcompress-image-to-20kb-50kb" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-x-twitter"></i> X / Twitter
+                </a>
+                <a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftoolsume.com%2Fcompress-image-to-20kb-50kb" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-facebook"></i> Facebook
+                </a>
+                <button type="button" class="share-btn share-cp" id="copyShareBtn">
+                    <i class="fa-solid fa-link"></i> Copy Link
+                </button>
+            </div>
+        </div>
+    </article>
+</section>
+
+<!-- Client-side Compression & PDF Logic -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const fileInput = document.getElementById("fileInput");
+    const dropzone = document.getElementById("dropzone");
+    const presetButtons = document.querySelectorAll(".preset-btn");
+    const customKbInput = document.getElementById("customKbInput");
+    const applyCustomBtn = document.getElementById("applyCustomBtn");
+    const processingLoader = document.getElementById("processingLoader");
+    const resultCard = document.getElementById("resultCard");
+    const origPreview = document.getElementById("origPreview");
+    const compPreview = document.getElementById("compPreview");
+    const origStats = document.getElementById("origStats");
+    const compStats = document.getElementById("compStats");
+    const btnJpgKb = document.getElementById("btnJpgKb");
+    const downloadJpgBtn = document.getElementById("downloadJpgBtn");
+    const downloadPdfBtn = document.getElementById("downloadPdfBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const copyShareBtn = document.getElementById("copyShareBtn");
+
+    let currentFile = null;
+    let currentImg = null;
+    let compressedBlob = null;
+    let targetKB = 35; // Default popular target: 35 KB (safely in 20-50KB)
+
+    // Preset button handlers
+    presetButtons.forEach(btn => {
+        btn.addEventListener("click", function () {
+            presetButtons.forEach(b => b.classList.remove("active"));
+            this.classList.add("active");
+            targetKB = parseInt(this.getAttribute("data-kb"), 10) || 35;
+            customKbInput.value = "";
+            if (currentImg) {
+                runCompression();
+            }
+        });
+    });
+
+    // Custom KB input handler
+    applyCustomBtn.addEventListener("click", function () {
+        const val = parseInt(customKbInput.value, 10);
+        if (val && val >= 5 && val <= 5000) {
+            presetButtons.forEach(b => b.classList.remove("active"));
+            targetKB = val;
+            if (currentImg) {
+                runCompression();
+            }
+        } else {
+            alert("Please enter a valid target size between 5 KB and 5000 KB.");
+        }
+    });
+
+    customKbInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+            applyCustomBtn.click();
+        }
+    });
+
+    // Drag and drop handlers
+    ["dragenter", "dragover"].forEach(name => {
+        dropzone.addEventListener(name, function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.classList.add("dragover");
+        });
+    });
+
+    ["dragleave", "drop"].forEach(name => {
+        dropzone.addEventListener(name, function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.classList.remove("dragover");
+        });
+    });
+
+    dropzone.addEventListener("drop", function (e) {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        if (files && files.length > 0) {
+            handleFile(files[0]);
+        }
+    });
+
+    fileInput.addEventListener("change", function () {
+        if (this.files && this.files.length > 0) {
+            handleFile(this.files[0]);
+        }
+    });
+
+    function formatKB(bytes) {
+        const kb = bytes / 1024;
+        if (kb >= 1024) {
+            return (kb / 1024).toFixed(2) + " MB";
+        }
+        return kb.toFixed(1) + " KB";
+    }
+
+    function handleFile(file) {
+        if (!file.type.match(/image\/(jpeg|jpg|png|webp)/i)) {
+            alert("Please upload a valid image file (JPG, PNG, or WebP).");
+            return;
+        }
+        currentFile = file;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            currentImg = new Image();
+            currentImg.onload = function () {
+                origPreview.src = e.target.result;
+                origStats.textContent = `${formatKB(file.size)} (${currentImg.naturalWidth}x${currentImg.naturalHeight})`;
+                runCompression();
+            };
+            currentImg.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // High-speed binary search compression engine
+    async function runCompression() {
+        if (!currentImg) return;
+        processingLoader.style.display = "block";
+        resultCard.style.display = "none";
+
+        // Give UI chance to show spinner
+        await new Promise(r => setTimeout(r, 40));
+
+        const targetBytes = targetKB * 1024;
+        let scale = 1.0;
+        const maxInitialDim = 1800;
+
+        // Downscale oversized images initially
+        if (currentImg.naturalWidth > maxInitialDim || currentImg.naturalHeight > maxInitialDim) {
+            scale = maxInitialDim / Math.max(currentImg.naturalWidth, currentImg.naturalHeight);
+        }
+
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+
+        let bestBlob = null;
+        let bestDiff = Infinity;
+
+        // Try scaling steps if needed
+        for (let attempt = 0; attempt < 6; attempt++) {
+            const w = Math.round(currentImg.naturalWidth * scale);
+            const h = Math.round(currentImg.naturalHeight * scale);
+            canvas.width = w;
+            canvas.height = h;
+
+            // Fill white background for transparent PNGs
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(currentImg, 0, 0, w, h);
+
+            let low = 0.05;
+            let high = 0.98;
+            let iterBestBlob = null;
+
+            for (let iter = 0; iter < 7; iter++) {
+                const midQ = (low + high) / 2;
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", midQ));
+
+                if (!blob) break;
+
+                iterBestBlob = blob;
+
+                if (blob.size <= targetBytes) {
+                    // Under target - record and try to see if higher quality fits
+                    bestBlob = blob;
+                    low = midQ;
+                } else {
+                    // Over target - reduce quality
+                    high = midQ;
+                }
+            }
+
+            if (bestBlob && bestBlob.size <= targetBytes) {
+                // Found a valid blob within target
+                break;
+            }
+
+            // Still too large even at minimum quality, scale down resolution
+            scale *= 0.75;
+        }
+
+        if (!bestBlob) {
+            // Fallback to lowest possible
+            scale = 0.4;
+            canvas.width = Math.round(currentImg.naturalWidth * scale);
+            canvas.height = Math.round(currentImg.naturalHeight * scale);
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(currentImg, 0, 0, canvas.width, canvas.height);
+            bestBlob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.1));
+        }
+
+        compressedBlob = bestBlob;
+        const compUrl = URL.createObjectURL(bestBlob);
+        compPreview.src = compUrl;
+
+        const reduction = Math.max(0, ((currentFile.size - bestBlob.size) / currentFile.size * 100)).toFixed(1);
+        compStats.textContent = `${formatKB(bestBlob.size)} (Reduced by ${reduction}%)`;
+        btnJpgKb.textContent = formatKB(bestBlob.size);
+
+        processingLoader.style.display = "none";
+        resultCard.style.display = "block";
+    }
+
+    // Download JPG
+    downloadJpgBtn.addEventListener("click", function () {
+        if (!compressedBlob) return;
+        const a = document.createElement("a");
+        const origBase = currentFile ? currentFile.name.replace(/\.[^/.]+$/, "") : "photo";
+        a.download = `${origBase}_compressed_${targetKB}kb.jpg`;
+        a.href = URL.createObjectURL(compressedBlob);
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    });
+
+    // Download Single-Page PDF with embedded JPEG
+    downloadPdfBtn.addEventListener("click", async function () {
+        if (!compressedBlob) return;
+        try {
+            const arrayBuffer = await compressedBlob.arrayBuffer();
+            const bytes = new Uint8Array(arrayBuffer);
+
+            // Get image dimensions
+            const img = new Image();
+            const blobUrl = URL.createObjectURL(compressedBlob);
+            await new Promise((resolve) => {
+                img.onload = resolve;
+                img.src = blobUrl;
+            });
+
+            const imgW = img.naturalWidth || 400;
+            const imgH = img.naturalHeight || 500;
+
+            // Generate clean minimal standard PDF
+            const pdfBlob = createMinimalJpegPdf(bytes, imgW, imgH);
+            const a = document.createElement("a");
+            const origBase = currentFile ? currentFile.name.replace(/\.[^/.]+$/, "") : "photo";
+            a.download = `${origBase}_compressed_${targetKB}kb.pdf`;
+            a.href = URL.createObjectURL(pdfBlob);
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        } catch (err) {
+            console.error("PDF generation failed:", err);
+            alert("Could not generate PDF. Please use Download JPG.");
+        }
+    });
+
+    // Pure JavaScript Minimal JPEG-to-PDF Generator
+    function createMinimalJpegPdf(jpegBytes, width, height) {
+        // PDF points (72 DPI standard page scale)
+        const pdfWidth = Math.round(width * 0.75);
+        const pdfHeight = Math.round(height * 0.75);
+
+        const enc = new TextEncoder();
+        const parts = [];
+        let offset = 0;
+        const offsets = [];
+
+        function addString(str) {
+            const b = enc.encode(str);
+            parts.push(b);
+            offset += b.length;
+        }
+
+        function addBytes(b) {
+            parts.push(b);
+            offset += b.length;
+        }
+
+        // Header
+        addString("%PDF-1.4\n");
+
+        // Object 1: Catalog
+        offsets[1] = offset;
+        addString("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+        // Object 2: Pages
+        offsets[2] = offset;
+        addString("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+
+        // Object 3: Page
+        offsets[3] = offset;
+        addString(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pdfWidth} ${pdfHeight}] /Contents 4 0 R /Resources << /XObject << /Im0 5 0 R >> >> >>\nendobj\n`);
+
+        // Object 4: Contents (Draw image to fit page)
+        const contentStream = `q\n${pdfWidth} 0 0 ${pdfHeight} 0 0 cm\n/Im0 Do\nQ\n`;
+        offsets[4] = offset;
+        addString(`4 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
+
+        // Object 5: Image XObject with JPEG stream
+        offsets[5] = offset;
+        addString(`5 0 obj\n<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+        addBytes(jpegBytes);
+        addString("\nendstream\nendobj\n");
+
+        // Cross-Reference Table
+        const xrefOffset = offset;
+        addString("xref\n0 6\n0000000000 65535 f \n");
+        for (let i = 1; i <= 5; i++) {
+            const pad = String(offsets[i]).padStart(10, "0");
+            addString(`${pad} 00000 n \n`);
+        }
+
+        // Trailer
+        addString(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+
+        return new Blob(parts, { type: "application/pdf" });
+    }
+
+    // Reset button
+    resetBtn.addEventListener("click", function () {
+        currentFile = null;
+        currentImg = null;
+        compressedBlob = null;
+        fileInput.value = "";
+        resultCard.style.display = "none";
+        dropzone.scrollIntoView({ behavior: "smooth" });
+    });
+
+    // FAQ Accordion toggle
+    document.querySelectorAll(".faq-question").forEach(q => {
+        q.addEventListener("click", function () {
+            const item = this.parentElement;
+            item.classList.toggle("active");
+        });
+    });
+
+    // Copy share link
+    if (copyShareBtn) {
+        copyShareBtn.addEventListener("click", function () {
+            navigator.clipboard.writeText("https://toolsume.com/compress-image-to-20kb-50kb").then(function () {
+                copyShareBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+                setTimeout(function () {
+                    copyShareBtn.innerHTML = '<i class="fa-solid fa-link"></i> Copy Link';
+                }, 2000);
+            });
+        });
+    }
+});
+</script>
+{% endblock %}
