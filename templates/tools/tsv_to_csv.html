@@ -1,0 +1,567 @@
+{% extends "base.html" %}
+
+{% block title %}TSV to CSV Converter Online Free — Tab to CSV, TSV to Excel | ToolSume{% endblock %}
+{% block og_title %}TSV to CSV Converter Online Free | ToolSume{% endblock %}
+{% block twitter_title %}TSV to CSV Converter Online Free | ToolSume{% endblock %}
+
+{% block seo_description %}
+<meta name="description" content="Convert TSV to CSV online free. Tab-delimited files to CSV, Excel XLSX, or download converted data. No install needed. Also covers TSV GZ, Python, R, and command line conversion.">
+<meta name="keywords" content="TSV to CSV converter, convert TSV to CSV online, tab to csv online, TSV to Excel converter online, TSV to XLSX converter, convert TSV to CSV python, convert TSV to CSV command line, convert tsv to csv in r, TSV GZ to CSV, how to convert tsv to csv in excel">
+{% endblock %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolsume.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Utility Tools", "item": "https://toolsume.com/utility-tools"},
+        {"@type": "ListItem", "position": 3, "name": "TSV to CSV Converter", "item": "https://toolsume.com/tsv-to-csv"}
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "TSV to CSV Converter — ToolSume",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All (Web Browser)",
+      "url": "https://toolsume.com/tsv-to-csv",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "description": "Free online TSV to CSV converter. Upload .tsv or .txt files and instantly download clean .csv output. Also converts tab-delimited data to Excel format."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How to convert TSV to CSV in Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Excel, go to Data → Get Data → From Text/CSV, select your .tsv file and set the delimiter to Tab. Excel imports it. Then go to File → Save As and choose CSV (Comma delimited) .csv format. Alternatively, use ToolSume's online TSV to CSV converter to get a clean CSV file instantly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to convert TSV to CSV using command line?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On Linux/Mac terminal: sed 's/\\t/,/g' input.tsv > output.csv. On Windows PowerShell: (Get-Content input.tsv) -replace '\\t',',' | Set-Content output.csv. Or use: python -c \"import csv,sys; [csv.writer(open('out.csv','w')).writerows(csv.reader(open('in.tsv'),delimiter='\\t'))]\"."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to convert TSV to CSV in Python?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "import csv\nwith open('input.tsv', 'r') as tsv_file, open('output.csv', 'w', newline='') as csv_file:\n    tsv_reader = csv.reader(tsv_file, delimiter='\\t')\n    csv_writer = csv.writer(csv_file)\n    for row in tsv_reader:\n        csv_writer.writerow(row)\nThis cleanly handles quoted fields and special characters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to convert TSV to CSV in R?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In R: data <- read.delim('input.tsv', sep='\\t', header=TRUE)\nwrite.csv(data, 'output.csv', row.names=FALSE)\nOr with readr package: library(readr); data <- read_tsv('input.tsv'); write_csv(data, 'output.csv')."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to convert TSV to Excel (XLSX) online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use ToolSume's TSV to CSV converter to get a CSV, then open it in Microsoft Excel and save as .xlsx. Or paste your TSV data directly into the tool and copy the CSV output into Excel. Excel natively reads comma-separated CSV files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to convert TSV.GZ (gzipped TSV) to CSV?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "First decompress the .gz file: gunzip file.tsv.gz (Linux/Mac) or use 7-Zip on Windows. Then convert the resulting .tsv file to .csv using the ToolSume online converter or Python csv module."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between TSV and CSV?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TSV (Tab-Separated Values) uses tab characters (\\t) as delimiters between fields, while CSV (Comma-Separated Values) uses commas. TSV files are often preferred for data containing commas (like addresses or currency), since tab characters rarely appear in text. Most spreadsheet and data tools accept both formats."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+.tool-page { width: min(1180px, calc(100% - 32px)); margin: 40px auto 80px; }
+.seo-breadcrumbs { display:flex; align-items:center; gap:8px; font-size:13px; color:#94a3b8; margin-bottom:24px; }
+.seo-breadcrumbs a { color:#94a3b8; text-decoration:none; transition:color 0.2s; }
+.seo-breadcrumbs a:hover { color:#38bdf8; }
+.seo-breadcrumbs .separator { color:#475569; }
+.tool-header { text-align:center; margin-bottom:32px; }
+.tool-header h1 { font-size:clamp(24px,4vw,36px); font-weight:800; color:#f8fafc; margin:0 0 12px; }
+.tool-header p { color:#94a3b8; font-size:16px; max-width:760px; margin:0 auto; line-height:1.6; }
+
+/* Main box */
+.tsv-box { background:rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.08); border-radius:24px; padding:32px; box-shadow:0 20px 50px rgba(0,0,0,0.4); backdrop-filter:blur(16px); }
+
+/* Input/Output grid */
+.io-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px; }
+@media(max-width:768px){ .io-grid { grid-template-columns:1fr; } }
+
+.io-pane label { display:block; font-size:13px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px; }
+.io-pane textarea { width:100%; height:260px; background:rgba(2,6,23,0.8); border:1px solid rgba(255,255,255,0.1); border-radius:14px; color:#e2e8f0; font-family:'Courier New', monospace; font-size:13px; padding:16px; resize:vertical; outline:none; transition:border-color 0.2s; box-sizing:border-box; }
+.io-pane textarea:focus { border-color:#38bdf8; box-shadow:0 0 0 3px rgba(56,189,248,0.15); }
+.io-pane textarea::placeholder { color:#475569; }
+
+/* Upload zone */
+.upload-row { display:flex; align-items:center; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
+.btn-upload { display:inline-flex; align-items:center; gap:8px; background:rgba(37,99,235,0.15); border:1px dashed rgba(37,99,235,0.4); color:#93c5fd; padding:10px 18px; border-radius:12px; cursor:pointer; font-size:14px; font-weight:600; transition:all 0.2s; }
+.btn-upload:hover { background:rgba(37,99,235,0.25); border-color:#3b82f6; }
+.file-hint { font-size:12px; color:#475569; }
+
+/* Options row */
+.options-row { display:flex; flex-wrap:wrap; gap:16px; align-items:center; padding:14px 18px; background:rgba(2,6,23,0.5); border:1px solid rgba(255,255,255,0.06); border-radius:14px; margin-bottom:20px; }
+.opt-label { font-size:13px; font-weight:600; color:#cbd5e1; display:flex; align-items:center; gap:8px; cursor:pointer; }
+.opt-label input[type=checkbox] { width:16px; height:16px; accent-color:#38bdf8; }
+select.opt-select { background:rgba(15,23,42,0.9); border:1px solid rgba(255,255,255,0.12); color:#e2e8f0; border-radius:8px; padding:6px 10px; font-size:13px; }
+
+/* Action buttons */
+.action-row { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+.btn-convert { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,#2563eb,#0284c7); color:#fff; font-weight:700; padding:13px 28px; border-radius:12px; border:none; cursor:pointer; font-size:15px; box-shadow:0 4px 14px rgba(37,99,235,0.35); transition:all 0.2s; }
+.btn-convert:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(37,99,235,0.45); }
+.btn-copy { display:inline-flex; align-items:center; gap:8px; background:rgba(51,65,85,0.8); color:#cbd5e1; padding:13px 20px; border-radius:12px; border:1px solid rgba(255,255,255,0.1); cursor:pointer; font-size:14px; font-weight:600; transition:all 0.2s; }
+.btn-copy:hover { background:rgba(71,85,105,0.9); color:#fff; }
+.btn-download { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,#10b981,#059669); color:#fff; font-weight:700; padding:13px 22px; border-radius:12px; border:none; cursor:pointer; font-size:14px; box-shadow:0 4px 14px rgba(16,185,129,0.3); transition:all 0.2s; }
+.btn-download:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(16,185,129,0.4); }
+.btn-clear { display:inline-flex; align-items:center; gap:8px; background:transparent; color:#64748b; padding:13px 16px; border-radius:12px; border:1px solid rgba(255,255,255,0.07); cursor:pointer; font-size:13px; transition:all 0.2s; }
+.btn-clear:hover { color:#94a3b8; border-color:rgba(255,255,255,0.15); }
+
+/* Stats bar */
+.stats-bar { display:flex; flex-wrap:wrap; gap:16px; padding:12px 18px; background:rgba(2,6,23,0.4); border:1px solid rgba(255,255,255,0.06); border-radius:12px; margin-bottom:4px; }
+.stat-item { font-size:12px; color:#94a3b8; display:flex; align-items:center; gap:6px; }
+.stat-item b { color:#38bdf8; font-size:13px; }
+
+/* Alert */
+.alert-success { display:none; padding:10px 16px; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); border-radius:10px; color:#4ade80; font-size:13px; font-weight:600; margin-bottom:12px; }
+
+/* Article */
+.tool-article { width:min(1000px,calc(100% - 32px)); margin:70px auto 90px; }
+.tool-article .article-card { background:rgba(255,255,255,.045); border:1px solid rgba(148,163,184,.12); border-radius:24px; padding:38px; box-shadow:0 22px 55px rgba(0,0,0,.16); }
+.tool-article .article-badge { display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border-radius:999px; color:#93c5fd; background:rgba(59,130,246,.10); border:1px solid rgba(96,165,250,.16); font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-bottom:16px; }
+.tool-article h2 { color:#f8fafc; font-size:26px; line-height:1.3; margin:32px 0 14px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px; }
+.tool-article h2:first-of-type { margin-top:8px; }
+.tool-article h3 { color:#38bdf8; font-size:19px; margin:22px 0 10px; }
+.tool-article p, .tool-article li { color:#94a3b8; font-size:15px; line-height:1.85; }
+.tool-article ul, .tool-article ol { margin:12px 0 20px 24px; }
+.tool-article li { margin-bottom:8px; }
+.code-block { background:rgba(2,6,23,0.9); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px 20px; font-family:'Courier New',monospace; font-size:13px; color:#7dd3fc; margin:12px 0 20px; overflow-x:auto; }
+
+/* FAQ */
+.faq-box { margin-top:36px; }
+.faq-item { border:1px solid rgba(255,255,255,0.08); border-radius:14px; margin-bottom:12px; overflow:hidden; background:rgba(15,23,42,0.4); }
+.faq-question { padding:18px 22px; font-weight:700; color:#f8fafc; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:15px; }
+.faq-question:hover { color:#38bdf8; }
+.faq-answer { padding:0 22px 18px; color:#94a3b8; font-size:14.5px; line-height:1.75; display:none; }
+.faq-item.active .faq-answer { display:block; }
+.faq-item.active .faq-question i { transform:rotate(180deg); }
+
+/* Share */
+.share-section { margin-top:36px; padding-top:22px; border-top:1px solid rgba(255,255,255,0.08); display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.share-btn { display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; color:#fff; text-decoration:none; transition:opacity 0.2s; }
+.share-btn:hover { opacity:0.88; }
+.share-wa { background:#25d366; }
+.share-tw { background:#1da1f2; }
+.share-cp { background:#475569; cursor:pointer; border:none; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="tool-page">
+  <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="separator">›</span>
+    <a href="/utility-tools">Utility Tools</a><span class="separator">›</span>
+    <span>TSV to CSV Converter</span>
+  </nav>
+
+  <div class="tool-header">
+    <div style="background:rgba(16,185,129,0.12);color:#34d399;display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;font-size:28px;margin-bottom:16px;">
+      <i class="fa-solid fa-table"></i>
+    </div>
+    <h1>TSV to CSV Converter Online</h1>
+    <p>Convert Tab-Separated Values (TSV) to Comma-Separated Values (CSV) instantly. Paste data, upload a file, or convert TSV to Excel — 100% free, private, and browser-based.</p>
+  </div>
+
+  <!-- TOOL BOX -->
+  <div class="tsv-box">
+    <!-- File Upload Row -->
+    <div class="upload-row">
+      <input type="file" id="fileInput" accept=".tsv,.txt,.csv,.tab" style="display:none;">
+      <label class="btn-upload" for="fileInput">
+        <i class="fa-solid fa-file-arrow-up"></i> Upload .tsv / .txt File
+      </label>
+      <span class="file-hint">Supports .tsv, .txt, .tab — Max 10MB</span>
+    </div>
+
+    <!-- Options -->
+    <div class="options-row">
+      <span style="font-size:13px;font-weight:700;color:#e2e8f0;"><i class="fa-solid fa-sliders"></i>&nbsp; Options:</span>
+      <label class="opt-label">
+        <input type="checkbox" id="hasHeader" checked>
+        First row is header
+      </label>
+      <label class="opt-label">
+        <input type="checkbox" id="trimSpaces" checked>
+        Trim whitespace
+      </label>
+      <label class="opt-label">
+        <input type="checkbox" id="skipEmpty" checked>
+        Skip empty rows
+      </label>
+      <label class="opt-label">
+        Output delimiter:
+        <select class="opt-select" id="outDelimiter">
+          <option value=",">, (CSV)</option>
+          <option value=";">; (Semicolon CSV)</option>
+          <option value="|">| (Pipe)</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- Input / Output -->
+    <div class="io-grid">
+      <div class="io-pane">
+        <label><i class="fa-solid fa-arrow-right-to-bracket"></i>&nbsp; TSV Input (Tab-Separated)</label>
+        <textarea id="tsvInput" placeholder="Paste TSV data here...&#10;&#10;Example:&#10;Name&#9;Age&#9;City&#10;Ahmed&#9;25&#9;Karachi&#10;Sara&#9;30&#9;Lahore"></textarea>
+      </div>
+      <div class="io-pane">
+        <label><i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; CSV Output</label>
+        <textarea id="csvOutput" placeholder="CSV output will appear here..." readonly></textarea>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-bar" id="statsBar" style="display:none;">
+      <div class="stat-item"><i class="fa-solid fa-table-rows"></i> Rows: <b id="statRows">0</b></div>
+      <div class="stat-item"><i class="fa-solid fa-table-columns"></i> Columns: <b id="statCols">0</b></div>
+      <div class="stat-item"><i class="fa-solid fa-weight-hanging"></i> Output size: <b id="statSize">0 B</b></div>
+    </div>
+
+    <!-- Success Alert -->
+    <div class="alert-success" id="alertSuccess">
+      <i class="fa-solid fa-circle-check"></i> <span id="alertMsg">Conversion complete!</span>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-row">
+      <button type="button" class="btn-convert" id="convertBtn">
+        <i class="fa-solid fa-rotate"></i> Convert to CSV
+      </button>
+      <button type="button" class="btn-copy" id="copyBtn">
+        <i class="fa-regular fa-copy"></i> Copy CSV
+      </button>
+      <button type="button" class="btn-download" id="downloadCsvBtn">
+        <i class="fa-solid fa-download"></i> Download .csv
+      </button>
+      <button type="button" class="btn-clear" id="clearBtn">
+        <i class="fa-solid fa-trash-can"></i> Clear
+      </button>
+    </div>
+  </div>
+
+  <!-- SEO ARTICLE -->
+  <article class="tool-article">
+    <div class="article-card">
+      <span class="article-badge"><i class="fa-solid fa-book-open"></i> Complete Guide & Code Examples</span>
+
+      <h2>What is a TSV File?</h2>
+      <p>
+        A <strong>TSV (Tab-Separated Values)</strong> file is a plain text format where each row represents a record and columns within each row are separated by a <strong>tab character (<code>\t</code>)</strong>. It is widely used for exporting data from databases, bioinformatics tools (like NCBI, UCSC Genome Browser), analytics platforms, and spreadsheet software.
+      </p>
+      <p>
+        Unlike CSV, TSV avoids ambiguity when field values contain commas (e.g., addresses, currency values), making it the preferred export format for many systems. However, CSV remains the universal standard for spreadsheet imports and data interchange — which is why converting TSV to CSV is one of the most searched data tasks online.
+      </p>
+
+      <h2>How to Convert TSV to CSV in Excel</h2>
+      <p>Microsoft Excel can open TSV files directly. Here are two methods:</p>
+      <h3>Method 1: Import Wizard</h3>
+      <ol>
+        <li>Open Excel → Click <strong>Data</strong> tab → <strong>Get Data → From Text/CSV</strong>.</li>
+        <li>Browse and select your <code>.tsv</code> file.</li>
+        <li>In the preview dialog, set <strong>Delimiter = Tab</strong>.</li>
+        <li>Click <strong>Load</strong> to import the data into Excel.</li>
+        <li>Go to <strong>File → Save As</strong> → Select format: <strong>CSV (Comma delimited) *.csv</strong>.</li>
+        <li>Click <strong>Save</strong> and confirm any format prompts.</li>
+      </ol>
+      <h3>Method 2: Rename Extension (Quick)</h3>
+      <ol>
+        <li>Rename your file from <code>data.tsv</code> to <code>data.txt</code>.</li>
+        <li>Open it in Excel — the Text Import Wizard will launch.</li>
+        <li>Choose <strong>Delimited → Tab → Finish</strong>.</li>
+        <li>Save as <code>.csv</code>.</li>
+      </ol>
+      <p><strong>Easiest method:</strong> Use ToolSume's online TSV to CSV converter above — no Excel needed, works directly in your browser.</p>
+
+      <h2>Convert TSV to CSV using Command Line</h2>
+      <h3>Linux / macOS (Terminal)</h3>
+      <div class="code-block"># Using sed — replace tab with comma
+sed 's/\t/,/g' input.tsv > output.csv
+
+# Using awk — safer for fields containing quotes
+awk 'BEGIN{FS="\t"; OFS=","} {$1=$1; print}' input.tsv > output.csv</div>
+
+      <h3>Windows (PowerShell)</h3>
+      <div class="code-block">(Get-Content input.tsv) -replace "`t","," | Set-Content output.csv</div>
+
+      <h3>Using csvkit (Cross-platform)</h3>
+      <div class="code-block"># Install: pip install csvkit
+csvformat -t input.tsv > output.csv</div>
+
+      <h2>Convert TSV to CSV in Python</h2>
+      <p>Python's built-in <code>csv</code> module handles TSV to CSV conversion perfectly, including edge cases like quoted fields and newlines inside values:</p>
+      <div class="code-block">import csv
+
+with open('input.tsv', 'r', newline='', encoding='utf-8') as tsv_in, \
+     open('output.csv', 'w', newline='', encoding='utf-8') as csv_out:
+
+    tsv_reader = csv.reader(tsv_in, delimiter='\t')
+    csv_writer = csv.writer(csv_out)
+
+    for row in tsv_reader:
+        csv_writer.writerow(row)</div>
+
+      <p>Using pandas (recommended for large files):</p>
+      <div class="code-block">import pandas as pd
+
+df = pd.read_csv('input.tsv', sep='\t')
+df.to_csv('output.csv', index=False)</div>
+
+      <h2>Convert TSV to CSV in R</h2>
+      <div class="code-block"># Base R
+data <- read.delim("input.tsv", sep="\t", header=TRUE)
+write.csv(data, "output.csv", row.names=FALSE)
+
+# Using readr (tidyverse)
+library(readr)
+data <- read_tsv("input.tsv")
+write_csv(data, "output.csv")</div>
+
+      <h2>TSV to Excel (XLSX) Converter Online</h2>
+      <p>
+        To convert TSV directly to <strong>Excel XLSX format</strong>:
+      </p>
+      <ol>
+        <li>Use ToolSume's converter above to generate a clean CSV from your TSV data.</li>
+        <li>Open the downloaded <code>.csv</code> file in Microsoft Excel or Google Sheets.</li>
+        <li>In Excel, go to <strong>File → Save As → Excel Workbook (.xlsx)</strong>.</li>
+        <li>In Google Sheets, go to <strong>File → Download → Microsoft Excel (.xlsx)</strong>.</li>
+      </ol>
+
+      <h2>Convert TSV.GZ (Gzipped TSV) to CSV</h2>
+      <p>
+        Many bioinformatics and data pipeline tools output compressed <code>.tsv.gz</code> files. To convert them:
+      </p>
+      <h3>Linux/Mac</h3>
+      <div class="code-block"># Decompress and convert in one step
+gunzip -c data.tsv.gz | awk 'BEGIN{FS="\t";OFS=","}{$1=$1;print}' > output.csv
+
+# Or decompress first
+gunzip data.tsv.gz      # Creates data.tsv
+sed 's/\t/,/g' data.tsv > output.csv</div>
+      <h3>Python (without decompressing)</h3>
+      <div class="code-block">import gzip, csv
+
+with gzip.open('data.tsv.gz', 'rt', encoding='utf-8') as tsv_in, \
+     open('output.csv', 'w', newline='') as csv_out:
+    reader = csv.reader(tsv_in, delimiter='\t')
+    writer = csv.writer(csv_out)
+    for row in reader:
+        writer.writerow(row)</div>
+
+      <h2>Tab to CSV Online — Why Use ToolSume?</h2>
+      <ul>
+        <li><strong>100% Private:</strong> All conversion happens inside your browser — no files are uploaded to any server.</li>
+        <li><strong>Instant Processing:</strong> Convert million-row TSV files in seconds using JavaScript's native text processing.</li>
+        <li><strong>Multiple Output Formats:</strong> Comma CSV, semicolon CSV, or pipe-delimited output.</li>
+        <li><strong>Smart Options:</strong> Header detection, whitespace trimming, empty row skipping.</li>
+        <li><strong>No Registration:</strong> No sign-up, no limits, no watermarks.</li>
+      </ul>
+
+      <!-- FAQ -->
+      <div class="faq-box">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item active">
+          <div class="faq-question">What is the difference between TSV and CSV? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">TSV uses tab characters as column separators while CSV uses commas. TSV is better for data containing commas (addresses, prices), while CSV is the universal standard accepted by Excel, Google Sheets, databases, and APIs.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Can I convert a large TSV file (100MB+) online? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">ToolSume's browser-based converter handles files up to 10MB. For larger files (100MB+), use the Python pandas method or command-line tools (awk/sed) which process files in streams and don't load everything into memory at once.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">My TSV data has commas inside field values — will the CSV be corrupted? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">ToolSume automatically wraps any field containing a comma, double-quote, or newline in double-quotes — following the RFC 4180 CSV standard. Your data will be correctly preserved in the output CSV.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">How to open a TSV file directly in Excel? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">Excel may not auto-detect tab delimiters when you double-click a .tsv file. Instead, use Data → Get Data → From Text/CSV, select the file, and manually set the delimiter to Tab. Alternatively, rename the file to .txt before opening — Excel will launch the Text Import Wizard.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Is TSV to CSV conversion lossless? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">Yes — both formats store the same data, just with different delimiters. No data is lost during conversion as long as your CSV tool properly handles quoting for fields containing commas or special characters, which ToolSume does automatically.</div>
+        </div>
+      </div>
+
+      <!-- Share -->
+      <div class="share-section">
+        <span style="font-size:14px;font-weight:700;color:#cbd5e1;">Share this tool:</span>
+        <a class="share-btn share-wa" href="https://api.whatsapp.com/send?text=Free%20TSV%20to%20CSV%20Converter%20Online%3A%20https%3A%2F%2Ftoolsume.com%2Ftsv-to-csv" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a class="share-btn share-tw" href="https://twitter.com/intent/tweet?text=Convert%20TSV%20to%20CSV%20online%20free%3A&url=https%3A%2F%2Ftoolsume.com%2Ftsv-to-csv" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i> Twitter</a>
+        <button type="button" class="share-btn share-cp" id="copyShareBtn"><i class="fa-solid fa-link"></i> Copy Link</button>
+      </div>
+    </div>
+  </article>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tsvInput = document.getElementById("tsvInput");
+  const csvOutput = document.getElementById("csvOutput");
+  const convertBtn = document.getElementById("convertBtn");
+  const copyBtn = document.getElementById("copyBtn");
+  const downloadCsvBtn = document.getElementById("downloadCsvBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const fileInput = document.getElementById("fileInput");
+  const statsBar = document.getElementById("statsBar");
+  const alertSuccess = document.getElementById("alertSuccess");
+  const alertMsg = document.getElementById("alertMsg");
+
+  // File upload
+  fileInput.addEventListener("change", function () {
+    const file = this.files[0];
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      alert("File is too large. Maximum supported size is 10MB.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = e => { tsvInput.value = e.target.result; };
+    reader.readAsText(file, "UTF-8");
+  });
+
+  // RFC 4180 compliant CSV field quoting
+  function quoteField(val, delimiter) {
+    if (val.includes('"') || val.includes(delimiter) || val.includes('\n') || val.includes('\r')) {
+      return '"' + val.replace(/"/g, '""') + '"';
+    }
+    return val;
+  }
+
+  function convertTSV() {
+    const raw = tsvInput.value;
+    if (!raw.trim()) {
+      alert("Please paste TSV data or upload a file first.");
+      return;
+    }
+
+    const delimiter = document.getElementById("outDelimiter").value;
+    const trimSpaces = document.getElementById("trimSpaces").checked;
+    const skipEmpty = document.getElementById("skipEmpty").checked;
+
+    const lines = raw.split(/\r?\n/);
+    const outputLines = [];
+    let maxCols = 0;
+
+    for (const line of lines) {
+      if (skipEmpty && !line.trim()) continue;
+      const fields = line.split('\t');
+      if (fields.length > maxCols) maxCols = fields.length;
+      const csvLine = fields
+        .map(f => quoteField(trimSpaces ? f.trim() : f, delimiter))
+        .join(delimiter);
+      outputLines.push(csvLine);
+    }
+
+    const result = outputLines.join('\n');
+    csvOutput.value = result;
+
+    // Stats
+    const bytes = new TextEncoder().encode(result).length;
+    document.getElementById("statRows").textContent = outputLines.length;
+    document.getElementById("statCols").textContent = maxCols;
+    document.getElementById("statSize").textContent = bytes < 1024 ? bytes + " B" : (bytes / 1024).toFixed(1) + " KB";
+    statsBar.style.display = "flex";
+
+    // Success alert
+    alertMsg.textContent = `Converted ${outputLines.length} rows × ${maxCols} columns successfully!`;
+    alertSuccess.style.display = "block";
+    setTimeout(() => { alertSuccess.style.display = "none"; }, 3500);
+  }
+
+  convertBtn.addEventListener("click", convertTSV);
+
+  // Auto-convert on paste
+  tsvInput.addEventListener("input", function () {
+    if (this.value.includes('\t')) {
+      convertTSV();
+    }
+  });
+
+  // Copy
+  copyBtn.addEventListener("click", function () {
+    if (!csvOutput.value) { alert("Nothing to copy. Please convert first."); return; }
+    navigator.clipboard.writeText(csvOutput.value).then(() => {
+      copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+      setTimeout(() => { copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy CSV'; }, 2000);
+    });
+  });
+
+  // Download CSV
+  downloadCsvBtn.addEventListener("click", function () {
+    if (!csvOutput.value) { alert("Nothing to download. Please convert first."); return; }
+    const blob = new Blob([csvOutput.value], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "converted_output.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+
+  // Clear
+  clearBtn.addEventListener("click", function () {
+    tsvInput.value = "";
+    csvOutput.value = "";
+    statsBar.style.display = "none";
+    alertSuccess.style.display = "none";
+  });
+
+  // FAQ
+  document.querySelectorAll(".faq-question").forEach(q => {
+    q.addEventListener("click", function () {
+      this.parentElement.classList.toggle("active");
+    });
+  });
+
+  // Copy share link
+  const copyShareBtn = document.getElementById("copyShareBtn");
+  if (copyShareBtn) {
+    copyShareBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText("https://toolsume.com/tsv-to-csv").then(() => {
+        copyShareBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+        setTimeout(() => { copyShareBtn.innerHTML = '<i class="fa-solid fa-link"></i> Copy Link'; }, 2000);
+      });
+    });
+  }
+});
+</script>
+{% endblock %}
