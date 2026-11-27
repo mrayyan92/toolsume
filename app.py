@@ -278,6 +278,10 @@ def llms_txt():
 
 # ================= REMOVE EMPTY LINES =================
 
+@app.route("/json-to-csv")
+def json_to_csv():
+    return render_template("tools/json_to_csv.html")
+
 @app.route("/tsv-to-csv")
 def tsv_to_csv():
     return render_template("tools/tsv_to_csv.html")
@@ -338,6 +342,7 @@ def sitemap():
         ("qr-generator", "0.8", "weekly"),
         ("qr-scanner", "0.7", "monthly"),
         ("word-counter", "0.7", "monthly"),
+        ("json-to-csv", "0.9", "weekly"),
         ("tsv-to-csv", "0.9", "weekly"),
         ("remove-empty-lines", "0.8", "weekly"),
         ("lorem-ipsum-generator", "0.7", "monthly"),
