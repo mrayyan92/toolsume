@@ -1,135 +1,62 @@
-# 🚀 Toolsume
+# 🚀 ToolSume — Free Online PDF, Image & Data Conversion Tools
 
-A modern online file conversion toolkit built with **Python Flask**.
+**Live Website:** [https://toolsume.com](https://toolsume.com)
 
-ToolSume allows users to convert, merge, compress and manage PDF, Image and Office files with a clean and responsive interface.
-
----
-
-## ✨ Features
-
-### 📄 PDF Tools
-- ✅ PDF to Word
-- ✅ Word to PDF
-- ✅ Merge PDF
-- ✅ Split PDF
-
-### 🖼 Image Tools
-- ✅ JPG to PDF
-- ✅ Image Compressor
-- ✅ Background Remover
-
-### 🚀 Coming Soon
-- OCR (Image → Text)
-- Compress PDF
-- Rotate PDF
-- PDF to JPG
-- Excel to PDF
-- PowerPoint to PDF
+ToolSume is a fast, free, privacy-first online utility platform built with **Python Flask** and client-side JavaScript. Convert, compress, clean, and manage PDF, Image, Text, and Data files directly in your browser.
 
 ---
 
-## 🛠 Built With
+## ✨ Live Tools on ToolSume
 
-- Python
-- Flask
-- HTML5
-- CSS3
-- JavaScript
-- Bootstrap (optional)
-- Pillow
-- PyPDF2
-- python-docx
+### 📄 PDF Tools ([Browse All PDF Tools](https://toolsume.com/pdf-tools/))
+- [PDF to Word](https://toolsume.com/pdf-to-word) — Convert PDF documents to editable Word files
+- [Word to PDF](https://toolsume.com/word-to-pdf) — Convert DOCX files to PDF
+- [Compress PDF](https://toolsume.com/compress-pdf) — Reduce PDF file size online
+- [Merge PDF](https://toolsume.com/merge-pdf) — Combine multiple PDF files into one
+- [Split PDF](https://toolsume.com/split-pdf) — Split PDF pages easily
+- [Protect PDF](https://toolsume.com/protect-pdf) & [Unlock PDF](https://toolsume.com/unlock-pdf)
 
----
+### 🖼️ Image Tools ([Browse All Image Tools](https://toolsume.com/image-tools/))
+- [Compress Image to 20KB / 50KB](https://toolsume.com/compress-image-to-20kb-50kb) — Exact KB photo compressor (JPG & PDF) for UPSC, SSC, passport & online forms
+- [Image Compressor](https://toolsume.com/compressor) — Compress JPG, PNG & WebP images
+- [Image to Text (OCR)](https://toolsume.com/image-to-text) — Extract text from images
+- [Background Remover](https://toolsume.com/remover) — Remove image background online
+- [Flip Image](https://toolsume.com/flip-image), [Resize Image](https://toolsume.com/resize-image) & [Crop Image](https://toolsume.com/crop-image)
 
-## 📂 Project Structure
-
-```
-ToolSume/
-│
-├── app.py
-├── static/
-│   ├── css/
-│   ├── js/
-│   └── images/
-│
-├── templates/
-│   ├── components/
-│   └── tools/
-│
-├── uploads/
-├── outputs/
-└── README.md
-```
+### 🛠️ Data & Utility Tools ([Browse All Utility Tools](https://toolsume.com/utility-tools/))
+- [TSV to CSV Converter](https://toolsume.com/tsv-to-csv) — Convert tab-separated TSV files to CSV
+- [JSON to CSV Converter](https://toolsume.com/json-to-csv) — Flatten nested JSON, large JSON & GSTR-1 to CSV
+- [CSV to JSON Converter](https://toolsume.com/csv-to-json) — Parse RFC 4180 CSV to formatted or nested JSON
+- [Remove Empty Lines & Extra Spaces](https://toolsume.com/remove-empty-lines) — Clean text from Word, Excel, Docs, PDF & HTML
+- [QR Code Generator](https://toolsume.com/qr-generator) & [Word Counter](https://toolsume.com/word-counter)
 
 ---
 
-## 🚀 Installation
+## 🛠 Tech Stack
 
-Clone the repository
+- **Backend:** Python, Flask, Gunicorn, Nginx
+- **Processing:** Pillow, PyPDF2, python-docx, Client-Side Web APIs
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript
+
+---
+
+## 🚀 Local Setup
 
 ```bash
-git clone https://github.com/mrayyan92/Toolsume-.git
-```
-
-Move into the project
-
-```bash
-cd Toolsume-
-```
-
-Create a virtual environment
-
-```bash
+git clone https://github.com/mrayyan92/toolsume.git
+cd toolsume
 python -m venv venv
-```
-
-Activate it
-
-Windows
-
-```bash
-venv\Scripts\activate
-```
-
-Install requirements
-
-```bash
+# Windows: venv\Scripts\activate | Linux/Mac: source venv/bin/activate
 pip install -r requirements.txt
-```
-
-Run
-
-```bash
 python app.py
 ```
 
 ---
 
-## 🎯 Roadmap
+## 👨‍💻 Developer & Contact
 
-- [x] PDF to Word
-- [x] Word to PDF
-- [x] Merge PDF
-- [x] Split PDF
-- [x] JPG to PDF
-- [ ] Compress PDF
-- [ ] OCR
-- [ ] User Accounts
-- [ ] Dark Mode
-- [ ] Cloud Deployment
+Developed by **Khurram Shaheen**  
+Website: [https://toolsume.com](https://toolsume.com)  
+Support: `toolsume8@gmail.com`
 
----
-
-## 👨‍💻 Developer
-
-Developed by **Khurram Shaheen**
-
----
-
-## ⭐ Support
-
-If you like this project,
-
-⭐ Star the repository.
+⭐ If you find ToolSume useful, please star this repository!
