@@ -1,0 +1,506 @@
+{% extends "base.html" %}
+
+{% block title %}Case Converter Online Free — Uppercase to Lowercase, Title Case & camelCase | ToolSume{% endblock %}
+{% block og_title %}Case Converter Online Free — Uppercase, Lowercase, Title Case | ToolSume{% endblock %}
+{% block twitter_title %}Case Converter Online Free | ToolSume{% endblock %}
+
+{% block seo_description %}
+<meta name="description" content="Free online Case Converter to change text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, and kebab-case instantly. Includes Word, Excel, Google Docs, Python & JS guides.">
+<meta name="keywords" content="case converter, uppercase to lowercase online, title case converter, sentence case converter, change case in word, convert uppercase to lowercase in excel, camelcase to snake_case, capitalize text online, text case changer">
+{% endblock %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://toolsume.com/"},
+        {"@type":"ListItem","position":2,"name":"Utility Tools","item":"https://toolsume.com/utility-tools/"},
+        {"@type":"ListItem","position":3,"name":"Case Converter","item":"https://toolsume.com/case-converter"}
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Case Converter — ToolSume",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All (Web Browser)",
+      "url": "https://toolsume.com/case-converter",
+      "offers": {"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "description": "Free online text case converter supporting Sentence case, lowercase, UPPERCASE, Title Case, Capitalized Case, camelCase, PascalCase, snake_case, and kebab-case."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert uppercase to lowercase online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste your text into ToolSume's Case Converter box and click the 'lower case' button. All capital letters are converted to lowercase instantaneously in your browser without uploading any data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the keyboard shortcut to change case in Microsoft Word?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Select your text in Microsoft Word and press Shift + F3 (on Mac: Fn + Shift + F3). Each press cycles between lowercase, UPPERCASE, and Capitalize Each Word."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to convert uppercase to lowercase in Excel or Google Sheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use built-in spreadsheet formulas: =LOWER(A1) converts text to lowercase, =UPPER(A1) converts to uppercase, and =PROPER(A1) capitalizes the first letter of each word. For bulk paragraphs, paste into ToolSume's Case Converter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Title Case differ from Capitalized Case?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Capitalized Case capitalizes the first letter of every single word (e.g., 'How To Write A Blog Post'). Smart Title Case follows AP/APA style rules by keeping minor words like 'a', 'an', 'the', 'to', 'of', and 'in' lowercase unless they are the first or last word (e.g., 'How to Write a Blog Post')."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I use camelCase vs snake_case vs kebab-case?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use camelCase for JavaScript/Java variables and functions, PascalCase for class names and React components, snake_case for Python variables and SQL database columns, and kebab-case for SEO-friendly URLs and CSS class names."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+.tool-page{width:min(1180px,calc(100% - 32px));margin:40px auto 80px}
+.seo-breadcrumbs{display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;margin-bottom:24px}
+.seo-breadcrumbs a{color:#94a3b8;text-decoration:none;transition:color .2s}
+.seo-breadcrumbs a:hover{color:#38bdf8}
+.seo-breadcrumbs .separator{color:#475569}
+.tool-header{text-align:center;margin-bottom:32px}
+.tool-header h1{font-size:clamp(24px,4vw,36px);font-weight:800;color:#f8fafc;margin:0 0 12px}
+.tool-header p{color:#94a3b8;font-size:16px;max-width:760px;margin:0 auto;line-height:1.6}
+
+.case-box{background:rgba(15,23,42,.7);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:32px;box-shadow:0 20px 50px rgba(0,0,0,.4);backdrop-filter:blur(16px)}
+
+.upload-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;justify-content:space-between}
+.btn-upload{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,.15);border:1px dashed rgba(37,99,235,.4);color:#93c5fd;padding:9px 16px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:600;transition:all .2s}
+.btn-upload:hover{background:rgba(37,99,235,.25);border-color:#3b82f6}
+.file-hint{font-size:12px;color:#64748b}
+
+.case-textarea{width:100%;height:260px;background:rgba(2,6,23,.82);border:1px solid rgba(255,255,255,.1);border-radius:16px;color:#f1f5f9;font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;padding:18px;resize:vertical;outline:none;transition:border-color .2s;box-sizing:border-box;margin-bottom:16px}
+.case-textarea:focus{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+.case-textarea::placeholder{color:#475569}
+
+.stats-strip{display:flex;flex-wrap:wrap;gap:16px;padding:12px 18px;background:rgba(2,6,23,.5);border:1px solid rgba(255,255,255,.06);border-radius:12px;margin-bottom:20px}
+.stat-pill{font-size:12.5px;color:#94a3b8;display:flex;align-items:center;gap:6px}
+.stat-pill b{color:#38bdf8;font-size:13.5px}
+
+.btn-group-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin:0 0 10px}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:18px}
+.case-btn{background:rgba(30,41,59,.8);border:1px solid rgba(255,255,255,.09);color:#e2e8f0;padding:11px 14px;border-radius:12px;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .18s;text-align:center}
+.case-btn:hover{background:rgba(37,99,235,.25);border-color:#38bdf8;color:#fff;transform:translateY(-1px)}
+.case-btn.active{background:linear-gradient(135deg,#2563eb,#0284c7);border-color:#38bdf8;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+
+.action-row{display:flex;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
+.btn-copy{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#2563eb,#0284c7);color:#fff;padding:12px 22px;border-radius:12px;border:none;cursor:pointer;font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(37,99,235,.3);transition:all .2s}
+.btn-copy:hover{transform:translateY(-1px)}
+.btn-download{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:700;padding:12px 20px;border-radius:12px;border:none;cursor:pointer;font-size:14px;box-shadow:0 4px 14px rgba(16,185,129,.25);transition:all .2s}
+.btn-download:hover{transform:translateY(-1px)}
+.btn-sec{display:inline-flex;align-items:center;gap:8px;background:rgba(51,65,85,.7);color:#cbd5e1;padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.1);cursor:pointer;font-size:13.5px;font-weight:600;transition:all .2s}
+.btn-sec:hover{background:rgba(71,85,105,.9);color:#fff}
+
+.related-cluster{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);align-items:center}
+.related-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:#7dd3fc;font-size:13px;font-weight:600;text-decoration:none;transition:all .2s}
+.related-pill:hover{background:rgba(56,189,248,.2);color:#fff}
+
+.tool-article{width:min(1000px,calc(100% - 32px));margin:70px auto 90px}
+.tool-article .article-card{background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.12);border-radius:24px;padding:38px;box-shadow:0 22px 55px rgba(0,0,0,.16)}
+.tool-article .article-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;color:#93c5fd;background:rgba(59,130,246,.10);border:1px solid rgba(96,165,250,.16);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.tool-article h2{color:#f8fafc;font-size:26px;line-height:1.3;margin:32px 0 14px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:8px}
+.tool-article h2:first-of-type{margin-top:8px}
+.tool-article h3{color:#38bdf8;font-size:19px;margin:22px 0 10px}
+.tool-article p,.tool-article li{color:#94a3b8;font-size:15px;line-height:1.85}
+.tool-article ul,.tool-article ol{margin:12px 0 20px 24px}
+.tool-article li{margin-bottom:8px}
+.code-block{background:rgba(2,6,23,.9);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px 20px;font-family:'Courier New',monospace;font-size:13px;color:#7dd3fc;margin:12px 0 20px;overflow-x:auto;white-space:pre}
+.info-table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0 24px}
+.info-table th,.info-table td{padding:12px 16px;border:1px solid rgba(255,255,255,.08);text-align:left}
+.info-table th{background:rgba(15,23,42,.85);color:#38bdf8;font-weight:700}
+.info-table tr:nth-child(even){background:rgba(255,255,255,.02)}
+.info-table td{color:#94a3b8}
+
+.faq-box{margin-top:36px}
+.faq-item{border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:12px;overflow:hidden;background:rgba(15,23,42,.4)}
+.faq-question{padding:18px 22px;font-weight:700;color:#f8fafc;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.faq-question:hover{color:#38bdf8}
+.faq-answer{padding:0 22px 18px;color:#94a3b8;font-size:14.5px;line-height:1.75;display:none}
+.faq-item.active .faq-answer{display:block}
+.faq-item.active .faq-question i{transform:rotate(180deg)}
+
+.share-section{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.share-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;color:#fff;text-decoration:none;transition:opacity .2s}
+.share-btn:hover{opacity:.88}
+.share-wa{background:#25d366}
+.share-tw{background:#1da1f2}
+.share-cp{background:#475569;cursor:pointer;border:none}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="tool-page">
+  <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="separator">›</span>
+    <a href="/utility-tools/">Utility Tools</a><span class="separator">›</span>
+    <span>Case Converter</span>
+  </nav>
+
+  <div class="tool-header">
+    <div style="background:rgba(59,130,246,.12);color:#60a5fa;display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;font-size:28px;margin-bottom:16px;">
+      <i class="fa-solid fa-font"></i>
+    </div>
+    <h1>Case Converter Online Free</h1>
+    <p>Instantly convert text between UPPERCASE, lowercase, Sentence case, Title Case, camelCase, snake_case, and kebab-case. 100% browser-based, private, and built for writers, students, and developers.</p>
+  </div>
+
+  <!-- TOOL WORKSPACE -->
+  <div class="case-box">
+    <div class="upload-row">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <input type="file" id="fileInput" accept=".txt,.md,.csv" style="display:none">
+        <label class="btn-upload" for="fileInput">
+          <i class="fa-solid fa-file-arrow-up"></i> Upload .txt File
+        </label>
+        <span class="file-hint">Or paste your text below</span>
+      </div>
+      <span class="file-hint"><i class="fa-solid fa-shield-halved" style="color:#4ade80;"></i> Processed locally in your browser</span>
+    </div>
+
+    <textarea id="textInput" class="case-textarea" placeholder="Type or paste your text here to convert its case...&#10;&#10;Example: accidentally left CAPS LOCK ON? Paste it here and click Sentence case or Title Case!"></textarea>
+
+    <div class="stats-strip">
+      <div class="stat-pill"><i class="fa-solid fa-text-width"></i> Characters: <b id="charCount">0</b></div>
+      <div class="stat-pill"><i class="fa-solid fa-minus"></i> No Spaces: <b id="charNoSpace">0</b></div>
+      <div class="stat-pill"><i class="fa-solid fa-spell-check"></i> Words: <b id="wordCount">0</b></div>
+      <div class="stat-pill"><i class="fa-solid fa-paragraph"></i> Sentences: <b id="sentenceCount">0</b></div>
+      <div class="stat-pill"><i class="fa-solid fa-bars"></i> Lines: <b id="lineCount">0</b></div>
+    </div>
+
+    <p class="btn-group-label">Writing &amp; Editorial Cases</p>
+    <div class="case-grid">
+      <button type="button" class="case-btn" data-mode="sentence">Sentence case</button>
+      <button type="button" class="case-btn" data-mode="lower">lower case</button>
+      <button type="button" class="case-btn" data-mode="upper">UPPER CASE</button>
+      <button type="button" class="case-btn" data-mode="title">Title Case (AP/APA)</button>
+      <button type="button" class="case-btn" data-mode="capitalized">Capitalized Case</button>
+      <button type="button" class="case-btn" data-mode="alternating">aLtErNaTiNg cAsE</button>
+      <button type="button" class="case-btn" data-mode="inverse">InVeRsE CaSe</button>
+    </div>
+
+    <p class="btn-group-label">Developer &amp; URL Naming Cases</p>
+    <div class="case-grid">
+      <button type="button" class="case-btn" data-mode="camel">camelCase</button>
+      <button type="button" class="case-btn" data-mode="pascal">PascalCase</button>
+      <button type="button" class="case-btn" data-mode="snake">snake_case</button>
+      <button type="button" class="case-btn" data-mode="kebab">kebab-case</button>
+      <button type="button" class="case-btn" data-mode="constant">CONSTANT_CASE</button>
+    </div>
+
+    <div class="action-row">
+      <button type="button" class="btn-copy" id="copyBtn"><i class="fa-regular fa-copy"></i> Copy Result</button>
+      <button type="button" class="btn-download" id="downloadBtn"><i class="fa-solid fa-download"></i> Download .txt</button>
+      <button type="button" class="btn-sec" id="undoBtn"><i class="fa-solid fa-rotate-left"></i> Undo</button>
+      <button type="button" class="btn-sec" id="clearBtn"><i class="fa-solid fa-trash-can"></i> Clear</button>
+    </div>
+
+    <div class="related-cluster">
+      <span style="font-size:13px;color:#94a3b8;font-weight:600;">Related Text Tools:</span>
+      <a href="/remove-empty-lines" class="related-pill"><i class="fa-solid fa-align-left"></i> Remove Empty Lines &amp; Spaces</a>
+      <a href="/word-counter" class="related-pill"><i class="fa-solid fa-calculator"></i> Word Counter</a>
+    </div>
+  </div>
+
+  <!-- HIGH-VALUE SEO GUIDE -->
+  <article class="tool-article">
+    <div class="article-card">
+      <span class="article-badge"><i class="fa-solid fa-book-open"></i> Complete Writing, Excel, Word &amp; Coding Guide</span>
+
+      <h2>What Each Text Case Does (With Examples)</h2>
+      <p>
+        Whether you accidentally typed a whole paragraph with <strong>Caps Lock</strong> on, need properly formatted headlines for a blog post, or want to standardize variable names in code, choosing the right capitalization style improves readability and professionalism.
+      </p>
+
+      <table class="info-table">
+        <thead>
+          <tr><th>Case Style</th><th>Example Output</th><th>Best Used For</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Sentence case</strong></td><td>The quick brown fox jumps.</td><td>Emails, essays, body paragraphs, UI messages</td></tr>
+          <tr><td><strong>lower case</strong></td><td>the quick brown fox jumps.</td><td>Normalizing data, email addresses, tags</td></tr>
+          <tr><td><strong>UPPER CASE</strong></td><td>THE QUICK BROWN FOX JUMPS.</td><td>Acronyms, legal notices, emphasis headers</td></tr>
+          <tr><td><strong>Title Case (AP/APA)</strong></td><td>The Quick Brown Fox Jumps over the Dog</td><td>Blog titles, YouTube titles, book &amp; article headings</td></tr>
+          <tr><td><strong>Capitalized Case</strong></td><td>The Quick Brown Fox Jumps Over The Dog</td><td>Proper names, table headers, navigation labels</td></tr>
+          <tr><td><strong>camelCase</strong></td><td>theQuickBrownFox</td><td>JavaScript, Java, TypeScript variables &amp; functions</td></tr>
+          <tr><td><strong>PascalCase</strong></td><td>TheQuickBrownFox</td><td>Class names, C#, React components</td></tr>
+          <tr><td><strong>snake_case</strong></td><td>the_quick_brown_fox</td><td>Python variables, SQL database columns, JSON keys</td></tr>
+          <tr><td><strong>kebab-case</strong></td><td>the-quick-brown-fox</td><td>SEO-friendly URLs, CSS classes, HTML attributes</td></tr>
+          <tr><td><strong>CONSTANT_CASE</strong></td><td>THE_QUICK_BROWN_FOX</td><td>Environment variables (.env), global constants</td></tr>
+        </tbody>
+      </table>
+
+      <h2>How to Convert Uppercase to Lowercase in Microsoft Word</h2>
+      <p>If you are working inside Microsoft Word, you can change text case without retyping:</p>
+      <ol>
+        <li>Highlight the text you want to convert.</li>
+        <li>Press <strong><code>Shift + F3</code></strong> on Windows (or <strong><code>Fn + Shift + F3</code></strong> on Mac) to cycle through <em>lowercase</em>, <em>UPPERCASE</em>, and <em>Capitalize Each Word</em>.</li>
+        <li>Or go to the <strong>Home</strong> tab → click the <strong>Aa (Change Case)</strong> icon in the Font group → choose <em>Sentence case</em>, <em>lowercase</em>, <em>UPPERCASE</em>, <em>Capitalize Each Word</em>, or <em>tOGGLE cASE</em>.</li>
+      </ol>
+
+      <h2>How to Convert Uppercase to Lowercase in Excel &amp; Google Sheets</h2>
+      <p>Spreadsheets do not have a toolbar button for case conversion, so you use formulas in an adjacent column:</p>
+      <div class="code-block">=LOWER(A1)    "converts 'HELLO WORLD' -> 'hello world'"
+=UPPER(A1)    "converts 'hello world' -> 'HELLO WORLD'"
+=PROPER(A1)   "converts 'hello world' -> 'Hello World'"</div>
+      <p>
+        <strong>Pro Tip:</strong> After dragging the formula down, copy the new column and use <strong>Paste Special → Values</strong> (<code>Ctrl + Shift + V</code>) so you can delete the original column safely. For multi-line paragraphs or Smart Title Case, paste directly into ToolSume's Case Converter above.
+      </p>
+
+      <h2>How to Change Text Case in Google Docs</h2>
+      <ol>
+        <li>Select the text in your Google Doc.</li>
+        <li>Click <strong>Format → Text → Capitalization</strong> in the top menu.</li>
+        <li>Choose <strong>lowercase</strong>, <strong>UPPERCASE</strong>, or <strong>Title Case</strong>.</li>
+      </ol>
+      <p>Note: Google Docs does not include a built-in <em>Sentence case</em> option — paste your text into ToolSume above and click <strong>Sentence case</strong> to fix Caps Lock paragraphs in one click.</p>
+
+      <h2>Smart Title Case Rules (AP, APA &amp; Chicago Style)</h2>
+      <p>
+        Most basic converters capitalize every word (making <em>"How To Bake A Cake In The Oven"</em> look unnatural). ToolSume's <strong>Title Case (AP/APA)</strong> button automatically follows editorial style rules:
+      </p>
+      <ul>
+        <li>Always capitalize the <strong>first</strong> and <strong>last</strong> word of the title.</li>
+        <li>Keep short articles (<em>a, an, the</em>), coordinating conjunctions (<em>and, but, for, nor, or, so, yet</em>), and short prepositions (<em>at, by, for, in, of, on, to, up</em>) in <strong>lowercase</strong> when they appear in the middle.</li>
+        <li>Capitalize all nouns, verbs, adjectives, adverbs, and words of 4+ letters.</li>
+      </ul>
+
+      <h2>Convert Case in Python &amp; JavaScript (For Developers)</h2>
+      <div class="code-block"># Python
+text = "Hello World"
+print(text.lower())   # hello world
+print(text.upper())   # HELLO WORLD
+print(text.title())   # Hello World
+
+# JavaScript
+const text = "Hello World";
+console.log(text.toLowerCase()); // hello world
+console.log(text.toUpperCase()); // HELLO WORLD</div>
+
+      <div class="faq-box">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item active">
+          <div class="faq-question">Is there a word or character limit in ToolSume Case Converter? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">No! Because all processing happens locally in your browser using JavaScript, you can convert entire essays, CSV columns, or code files in milliseconds with no word limit.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Is my text stored or sent to any server? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">Never. Your text stays 100% private inside your browser tab and is never transmitted to any server.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Can I undo if I clicked the wrong case button? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">Yes! Click the Undo button below the text box to restore your previous text state at any time.</div>
+        </div>
+      </div>
+
+      <div class="share-section">
+        <span style="font-size:14px;font-weight:700;color:#cbd5e1;">Share this tool:</span>
+        <a class="share-btn share-wa" href="https://api.whatsapp.com/send?text=Free%20Case%20Converter%20Online%3A%20https%3A%2F%2Ftoolsume.com%2Fcase-converter" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a class="share-btn share-tw" href="https://twitter.com/intent/tweet?text=Convert%20text%20case%20online%20free%3A&url=https%3A%2F%2Ftoolsume.com%2Fcase-converter" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i> Twitter</a>
+        <button type="button" class="share-btn share-cp" id="copyShareBtn"><i class="fa-solid fa-link"></i> Copy Link</button>
+      </div>
+    </div>
+  </article>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const textInput = document.getElementById("textInput");
+  const fileInput = document.getElementById("fileInput");
+  const copyBtn = document.getElementById("copyBtn");
+  const downloadBtn = document.getElementById("downloadBtn");
+  const undoBtn = document.getElementById("undoBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const caseButtons = document.querySelectorAll(".case-btn");
+
+  const MINOR_WORDS = new Set(["a","an","the","and","but","for","nor","or","so","yet","at","by","in","of","on","to","up","as","via","per"]);
+  const historyStack = [];
+
+  function updateStats() {
+    const val = textInput.value;
+    document.getElementById("charCount").textContent = val.length;
+    document.getElementById("charNoSpace").textContent = val.replace(/\s/g, "").length;
+    const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+    document.getElementById("wordCount").textContent = words;
+    const sentences = val.trim() ? (val.match(/[^.!?]+[.!?]+/g) || (val.trim() ? [val] : [])).length : 0;
+    document.getElementById("sentenceCount").textContent = sentences;
+    const lines = val ? val.split(/\r?\n/).length : 0;
+    document.getElementById("lineCount").textContent = lines;
+  }
+
+  function toSentenceCase(str) {
+    return str.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w|\n\s*\w)/g, c => c.toUpperCase());
+  }
+
+  function toTitleCase(str) {
+    return str.toLowerCase().replace(/\S+/g, function (word, offset, full) {
+      const isFirst = offset === 0 || /\n\s*$/.test(full.slice(0, offset));
+      const isLast = offset + word.length === full.trimEnd().length;
+      const clean = word.replace(/^[^a-z0-9]+|[^a-z0-9]+$/gi, "");
+      if (!isFirst && !isLast && MINOR_WORDS.has(clean)) {
+        return word;
+      }
+      return word.replace(/[a-z0-9]/i, c => c.toUpperCase());
+    });
+  }
+
+  function toCapitalizedCase(str) {
+    return str.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+  }
+
+  function toAlternatingCase(str) {
+    let upper = false;
+    return str.split("").map(ch => {
+      if (/[a-z]/i.test(ch)) {
+        upper = !upper;
+        return upper ? ch.toLowerCase() : ch.toUpperCase();
+      }
+      return ch;
+    }).join("");
+  }
+
+  function toInverseCase(str) {
+    return str.split("").map(ch => ch === ch.toUpperCase() ? ch.toLowerCase() : ch.toUpperCase()).join("");
+  }
+
+  function splitWords(str) {
+    return str
+      .replace(/([a-z])([A-Z])/g, "$1 $2")
+      .replace(/[_\-]+/g, " ")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function convertIdentifierPerLine(str, fn) {
+    return str.split(/\r?\n/).map(line => line.trim() ? fn(splitWords(line)) : "").join("\n");
+  }
+
+  function transformText(mode) {
+    const val = textInput.value;
+    if (!val) return;
+    historyStack.push(val);
+    if (historyStack.length > 20) historyStack.shift();
+
+    let out = val;
+    switch (mode) {
+      case "sentence": out = toSentenceCase(val); break;
+      case "lower": out = val.toLowerCase(); break;
+      case "upper": out = val.toUpperCase(); break;
+      case "title": out = toTitleCase(val); break;
+      case "capitalized": out = toCapitalizedCase(val); break;
+      case "alternating": out = toAlternatingCase(val); break;
+      case "inverse": out = toInverseCase(val); break;
+      case "camel":
+        out = convertIdentifierPerLine(val, ws => ws.map((w, i) => i === 0 ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(""));
+        break;
+      case "pascal":
+        out = convertIdentifierPerLine(val, ws => ws.map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(""));
+        break;
+      case "snake":
+        out = convertIdentifierPerLine(val, ws => ws.map(w => w.toLowerCase()).join("_"));
+        break;
+      case "kebab":
+        out = convertIdentifierPerLine(val, ws => ws.map(w => w.toLowerCase()).join("-"));
+        break;
+      case "constant":
+        out = convertIdentifierPerLine(val, ws => ws.map(w => w.toUpperCase()).join("_"));
+        break;
+    }
+    textInput.value = out;
+    updateStats();
+  }
+
+  caseButtons.forEach(btn => {
+    btn.addEventListener("click", function () {
+      caseButtons.forEach(b => b.classList.remove("active"));
+      this.classList.add("active");
+      transformText(this.getAttribute("data-mode"));
+    });
+  });
+
+  textInput.addEventListener("input", updateStats);
+
+  fileInput.addEventListener("change", function () {
+    const file = this.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => { textInput.value = e.target.result; updateStats(); };
+    reader.readAsText(file, "UTF-8");
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!textInput.value) return;
+    navigator.clipboard.writeText(textInput.value).then(() => {
+      copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+      setTimeout(() => copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy Result', 2000);
+    });
+  });
+
+  downloadBtn.addEventListener("click", function () {
+    if (!textInput.value) return;
+    const blob = new Blob([textInput.value], { type: "text/plain;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "converted_text.txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+
+  undoBtn.addEventListener("click", function () {
+    if (historyStack.length > 0) {
+      textInput.value = historyStack.pop();
+      updateStats();
+    }
+  });
+
+  clearBtn.addEventListener("click", function () {
+    if (textInput.value) historyStack.push(textInput.value);
+    textInput.value = "";
+    caseButtons.forEach(b => b.classList.remove("active"));
+    updateStats();
+  });
+
+  document.querySelectorAll(".faq-question").forEach(q => {
+    q.addEventListener("click", function () { this.parentElement.classList.toggle("active"); });
+  });
+
+  const shareBtn = document.getElementById("copyShareBtn");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText("https://toolsume.com/case-converter").then(() => {
+        shareBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+        setTimeout(() => shareBtn.innerHTML = '<i class="fa-solid fa-link"></i> Copy Link', 2000);
+      });
+    });
+  }
+});
+</script>
+{% endblock %}

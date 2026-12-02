@@ -278,6 +278,10 @@ def llms_txt():
 
 # ================= REMOVE EMPTY LINES =================
 
+@app.route("/case-converter")
+def case_converter():
+    return render_template("tools/case_converter.html")
+
 @app.route("/csv-to-json")
 def csv_to_json():
     return render_template("tools/csv_to_json.html")
@@ -346,6 +350,7 @@ def sitemap():
         ("qr-generator", "0.8", "weekly"),
         ("qr-scanner", "0.7", "monthly"),
         ("word-counter", "0.7", "monthly"),
+        ("case-converter", "0.9", "weekly"),
         ("csv-to-json", "0.9", "weekly"),
         ("json-to-csv", "0.9", "weekly"),
         ("tsv-to-csv", "0.9", "weekly"),
