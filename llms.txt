@@ -1,20 +1,12 @@
 # ToolSume
-> Free, private, and secure online productivity toolkit for PDF, image, and text operations.
+> Free, private, and secure online productivity toolkit for PDF, image, text, and data conversion operations.
 
 ## Core Capabilities
-- PDF Tools: Compress PDF to custom sizes (100KB, 200KB), Merge PDF files, Split PDF, PDF to Word converter, Word to PDF, Extract pages, Delete pages, Watermark PDF, Protect and Unlock PDF.
-- Image Tools: Compress JPG/PNG/WebP, Resize images, Crop images, Rotate and Flip images, Convert between JPG, PNG, and WebP, OCR Image to Text extractor.
-- Utility Tools: QR Code generator & scanner, Strong Password generator & strength checker, UUID generator, Word counter, Lorem Ipsum generator.
+- **PDF Tools** (https://toolsume.com/pdf-tools/): Compress PDF, Merge PDF, Split PDF, PDF to Word, Word to PDF, PDF to JPG, JPG to PDF, Extract Pages, Delete Pages, Rotate PDF, Watermark PDF, Protect and Unlock PDF, Add Page Numbers.
+- **Image Tools** (https://toolsume.com/image-tools/): Compress Image to 20KB / 50KB (exact KB target + PDF export for govt/exam forms), Image Compressor (JPG/PNG/WebP), Resize Image, Crop Image, Rotate and Flip Image, Convert JPG/PNG/WebP, Background Remover, OCR Image to Text extractor, Image Watermark.
+- **Utility & Data Tools** (https://toolsume.com/utility-tools/): Case Converter (12 case modes), JSON to CSV Converter, CSV to JSON Converter, TSV to CSV Converter, Remove Empty Lines & Extra Spaces, Word Counter, QR Code Generator & Scanner, Password Generator & Strength Checker, UUID Generator, Lorem Ipsum Generator.
 
-## Privacy & Security Guarantee
-- All document and image processing is conducted over encrypted TLS connections.
-- Uploaded files are automatically deleted after processing.
-- No files are stored permanently or shared with third parties.
-
-## Official URLs
-- Website: https://toolsume.com/
-- PDF Tools Hub: https://toolsume.com/pdf-tools/
-- Image Tools Hub: https://toolsume.com/image-tools/
-- Utility Tools Hub: https://toolsume.com/utility-tools/
+## Website & Support
+- Website: https://toolsume.com
 - Sitemap: https://toolsume.com/sitemap.xml
-- Support: toolsume8@gmail.com
+- Contact: toolsume8@gmail.com

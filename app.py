@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, send_file, jsonify, url_for, Response
+from flask import Flask, render_template, request, send_file, jsonify, url_for, Response, redirect
 from PIL import Image, ImageDraw, ImageFont
 from rembg import remove
 from pyzbar.pyzbar import decode
@@ -329,8 +329,6 @@ def sitemap():
         ("add-page-numbers", "0.7", "monthly"),
         ("compressor", "0.9", "weekly"),
         ("compress-image-to-20kb-50kb", "0.9", "weekly"),
-        ("compress-image-to-50kb", "0.8", "weekly"),
-        ("compress-image-to-20kb", "0.8", "weekly"),
         ("remover", "0.9", "weekly"),
         ("crop-image", "0.8", "weekly"),
         ("rotate-image", "0.7", "monthly"),
@@ -387,10 +385,13 @@ def compressor():
     return render_template("tools/compressor.html")
 
 @app.route("/compress-image-to-20kb-50kb")
-@app.route("/compress-image-to-50kb")
-@app.route("/compress-image-to-20kb")
 def compress_image_to_kb():
     return render_template("tools/compress_image_to_kb.html")
+
+@app.route("/compress-image-to-50kb")
+@app.route("/compress-image-to-20kb")
+def compress_image_to_kb_redirect():
+    return redirect("/compress-image-to-20kb-50kb", code=301)
 
 
 @app.route("/compress-image", methods=["POST"])
