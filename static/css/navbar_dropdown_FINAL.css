@@ -33,6 +33,7 @@
         width: 300px !important;
         max-height: 70vh !important;
         overflow-y: auto !important;
+        overflow-x: hidden !important;
         padding: 9px !important;
         margin: 0 !important;
         background: #0b1728 !important;

@@ -132,11 +132,32 @@ document.addEventListener("DOMContentLoaded", function () {
     // UNIVERSAL AJAX SUBMIT
     // ==========================
 
+    let isSubmitting = false;
+
+    function showDownloadToast(msg) {
+        let toast = document.getElementById("toolsume-download-toast");
+        if (!toast) {
+            toast = document.createElement("div");
+            toast.id = "toolsume-download-toast";
+            toast.style.cssText = "position:fixed;bottom:24px;right:24px;background:rgba(16,185,129,0.95);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:700;box-shadow:0 10px 25px rgba(0,0,0,0.35);z-index:999999;transition:opacity 0.3s ease;";
+            document.body.appendChild(toast);
+        }
+        toast.textContent = msg;
+        toast.style.opacity = "1";
+        toast.style.display = "block";
+        setTimeout(() => {
+            toast.style.opacity = "0";
+            setTimeout(() => { toast.style.display = "none"; }, 300);
+        }, 3500);
+    }
+
     form.addEventListener("submit", async function (e) {
 
         if (form.dataset.customHandler === "true") return;
 
         e.preventDefault();
+
+        if (isSubmitting) return;
 
         if (input && input.files.length === 0) {
 
@@ -144,6 +165,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
             return;
 
+        }
+
+        const submitBtn = convertBtn || form.querySelector('button[type="submit"], button:not([type="button"])');
+        const originalBtnHTML = submitBtn ? submitBtn.innerHTML : "";
+        isSubmitting = true;
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing... Please wait';
         }
 
         if (loader)
@@ -302,7 +332,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 a.remove();
 
-                window.URL.revokeObjectURL(url);
+                setTimeout(function () {
+                    window.URL.revokeObjectURL(url);
+                }, 10000);
+
+                showDownloadToast("File ready! Downloading " + filename);
 
                 if (loader)
                     loader.style.display = "none";
@@ -330,6 +364,14 @@ document.addEventListener("DOMContentLoaded", function () {
                     : "Something went wrong. Please try again."
             );
 
+        }
+
+        finally {
+            isSubmitting = false;
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHTML;
+            }
         }
 
     });
