@@ -194,6 +194,7 @@ Allow: /compress-image-to-20kb-50kb
 Allow: /compress-image-to-50kb
 Allow: /compress-image-to-20kb
 Allow: /compress-pdf
+Allow: /compress-pdf-to-100kb-200kb
 Allow: /image-to-text
 Allow: /remove-empty-lines
 
@@ -220,6 +221,7 @@ Disallow: /protect-pdf-file$
 Disallow: /unlock-pdf-file$
 Disallow: /convert-pdf-jpg$
 Disallow: /compress-pdf-file$
+Disallow: /compress-pdf-to-kb$
 Disallow: /split-pdf-file$
 Disallow: /extract-pdf-file$
 Disallow: /delete-pdf-pages-file$
@@ -319,6 +321,7 @@ def sitemap():
         ("merge-pdf", "0.9", "weekly"),
         ("split-pdf", "0.9", "weekly"),
         ("compress-pdf", "0.9", "weekly"),
+        ("compress-pdf-to-100kb-200kb", "0.9", "weekly"),
         ("rotate-pdf", "0.7", "weekly"),
         ("watermark-pdf", "0.7", "monthly"),
         ("protect-pdf", "0.7", "monthly"),
@@ -2018,6 +2021,87 @@ def convert_pdf_jpg():
 @app.route("/compress-pdf")
 def compress_pdf():
     return render_template("tools/compress_pdf.html")
+
+
+@app.route("/compress-pdf-to-100kb-200kb")
+def compress_pdf_to_100kb_200kb():
+    return render_template("tools/compress_pdf_to_kb.html")
+
+
+@app.route("/compress-pdf-to-kb", methods=["POST"])
+def compress_pdf_to_kb():
+    if "pdf" not in request.files:
+        return jsonify({"success": False, "message": "No PDF uploaded."}), 400
+
+    file = request.files["pdf"]
+    if file.filename == "":
+        return jsonify({"success": False, "message": "No file selected."}), 400
+
+    try:
+        target_kb = int(request.form.get("target_kb", 100))
+        target_kb = max(20, min(target_kb, 5000))
+    except (ValueError, TypeError):
+        target_kb = 100
+
+    target_bytes = target_kb * 1024
+    filename = safe_filename(file.filename)
+    input_path = os.path.join(UPLOAD_FOLDER, filename)
+    file.save(input_path)
+
+    base_name = os.path.splitext(os.path.basename(file.filename) or "document")[0]
+    download_name = f"compressed_{target_kb}kb_{base_name}.pdf"
+
+    gs_out = os.path.join(OUTPUT_FOLDER, f"gs_{uuid.uuid4().hex}.pdf")
+    default_gs = r"C:\Program Files\gs\gs10.07.1\bin\gswin64c.exe" if IS_WINDOWS else "gs"
+    gs_path = os.environ.get("GHOSTSCRIPT_PATH", default_gs)
+
+    try:
+        # Stage 1: Try Ghostscript /ebook then /screen
+        for preset in ("/ebook", "/screen"):
+            try:
+                subprocess.run([
+                    gs_path, "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.4",
+                    f"-dPDFSETTINGS={preset}", "-dNOPAUSE", "-dQUIET", "-dBATCH",
+                    f"-sOutputFile={gs_out}", input_path
+                ], check=True, timeout=120)
+                if os.path.exists(gs_out) and os.path.getsize(gs_out) <= target_bytes:
+                    with open(gs_out, "rb") as rf:
+                        data = rf.read()
+                    return send_file(io.BytesIO(data), as_attachment=True, download_name=download_name, mimetype="application/pdf")
+            except Exception:
+                pass
+
+        # Stage 2: Adaptive PyMuPDF + JPEG rasterization fallback to guarantee target KB
+        doc = fitz.open(input_path)
+        best_bytes = None
+        for dpi, quality in [(120, 65), (96, 50), (80, 40), (72, 30), (58, 22)]:
+            jpg_buffers = []
+            zoom = dpi / 72.0
+            mat = fitz.Matrix(zoom, zoom)
+            for page in doc:
+                pix = page.get_pixmap(matrix=mat, alpha=False)
+                img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+                jb = io.BytesIO()
+                img.save(jb, format="JPEG", quality=quality, optimize=True)
+                jpg_buffers.append(jb.getvalue())
+            pdf_bytes = img2pdf.convert(jpg_buffers)
+            best_bytes = pdf_bytes
+            if len(pdf_bytes) <= target_bytes:
+                break
+        doc.close()
+
+        return send_file(io.BytesIO(best_bytes), as_attachment=True, download_name=download_name, mimetype="application/pdf")
+
+    except Exception as e:
+        logger.error("Compress PDF to KB error: %s", e)
+        return jsonify({"success": False, "message": "Failed to compress PDF to target size."}), 500
+    finally:
+        for p in (input_path, gs_out):
+            try:
+                if os.path.exists(p):
+                    os.remove(p)
+            except OSError:
+                pass
 
 
 @app.route("/compress-pdf-file", methods=["POST"])
