@@ -1,0 +1,408 @@
+{% extends "base.html" %}
+
+{% block title %}Text Diff Checker — Compare Two Texts Online Free | ToolSume{% endblock %}
+{% block og_title %}Text Diff Checker — Compare Two Texts Online Free | ToolSume{% endblock %}
+{% block twitter_title %}Text Diff Checker — Compare Two Texts Online Free | ToolSume{% endblock %}
+
+{% block seo_description %}
+<meta name="description" content="Compare two texts online for free and find differences instantly. Highlight added, removed, and changed lines or words. 100% private browser-based diff checker with Word, Notepad++, Python, and Git guides.">
+<meta name="keywords" content="text diff checker, compare two texts online, find difference between two texts, text compare online free, compare two lists online, diff tool online, word compare text, notepad++ compare plugin">
+{% endblock %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://toolsume.com/"},
+        {"@type":"ListItem","position":2,"name":"Utility Tools","item":"https://toolsume.com/utility-tools/"},
+        {"@type":"ListItem","position":3,"name":"Text Diff Checker","item":"https://toolsume.com/text-diff-checker"}
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Text Diff Checker — ToolSume",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All (Web Browser)",
+      "url": "https://toolsume.com/text-diff-checker",
+      "offers": {"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "description": "Free online text diff checker to compare two texts, lists, or code snippets side-by-side and highlight exact differences."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How to compare two texts online for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste your original text in the left box and the modified text in the right box on ToolSume's Text Diff Checker, then click 'Compare Texts'. Additions are highlighted in green and deletions in red instantaneously inside your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my text safe when using ToolSume Text Diff Checker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, 100%. All text comparison runs locally inside your browser using JavaScript. Nothing is uploaded, logged, or stored on any server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I ignore extra spaces or uppercase/lowercase differences?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Enable the 'Ignore whitespace' or 'Ignore case' checkboxes above the input boxes before clicking Compare Texts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to compare two texts in Microsoft Word or Python?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Microsoft Word, go to Review -> Compare -> Compare two versions of a document. In Python, use the built-in difflib.unified_diff() function. For quick browser checks without installing anything, use ToolSume's online diff tool."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+.tool-page{width:min(1180px,calc(100% - 32px));margin:40px auto 80px}
+.seo-breadcrumbs{display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;margin-bottom:24px}
+.seo-breadcrumbs a{color:#94a3b8;text-decoration:none;transition:color .2s}
+.seo-breadcrumbs a:hover{color:#38bdf8}
+.seo-breadcrumbs .separator{color:#475569}
+.tool-header{text-align:center;margin-bottom:32px}
+.tool-header h1{font-size:clamp(24px,4vw,36px);font-weight:800;color:#f8fafc;margin:0 0 12px}
+.tool-header p{color:#94a3b8;font-size:16px;max-width:760px;margin:0 auto;line-height:1.6}
+
+.diff-box{background:rgba(15,23,42,.7);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:32px;box-shadow:0 20px 50px rgba(0,0,0,.4);backdrop-filter:blur(16px)}
+
+.options-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 18px;background:rgba(2,6,23,.5);border:1px solid rgba(255,255,255,.06);border-radius:14px;margin-bottom:18px}
+.opt-label{font-size:13px;font-weight:600;color:#cbd5e1;display:flex;align-items:center;gap:8px;cursor:pointer}
+.opt-label input[type=checkbox]{width:16px;height:16px;accent-color:#38bdf8}
+
+.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}
+@media(max-width:768px){.io-grid{grid-template-columns:1fr}}
+
+.io-pane label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.mini-upload{font-size:11px;color:#38bdf8;cursor:pointer;text-transform:none;font-weight:600}
+.io-pane textarea{width:100% !important;max-width:100% !important;height:240px;background:rgba(2,6,23,.82) !important;border:1px solid rgba(255,255,255,.1) !important;border-radius:14px !important;color:#e2e8f0 !important;font-family:'Courier New',monospace;font-size:13px;line-height:1.6;padding:15px;resize:vertical;outline:none;box-sizing:border-box}
+.io-pane textarea:focus{border-color:#38bdf8 !important;box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+
+.action-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.btn-compare{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#2563eb,#0284c7);color:#fff;font-weight:700;padding:13px 26px;border-radius:12px;border:none;cursor:pointer;font-size:15px;box-shadow:0 4px 14px rgba(37,99,235,.35);transition:all .2s}
+.btn-compare:hover{transform:translateY(-2px)}
+.btn-sec{display:inline-flex;align-items:center;gap:8px;background:rgba(51,65,85,.8);color:#cbd5e1;padding:13px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.1);cursor:pointer;font-size:14px;font-weight:600;transition:all .2s}
+.btn-sec:hover{background:rgba(71,85,105,.9);color:#fff}
+
+.diff-stats{display:none;flex-wrap:wrap;gap:14px;padding:12px 18px;background:rgba(2,6,23,.5);border:1px solid rgba(255,255,255,.06);border-radius:12px;margin-bottom:14px;font-size:13px;font-weight:600}
+.stat-add{color:#4ade80}
+.stat-del{color:#f87171}
+.stat-same{color:#94a3b8}
+
+.diff-output{display:none;background:rgba(2,6,23,.9);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 0;font-family:'Courier New',monospace;font-size:13px;line-height:1.65;max-height:420px;overflow-y:auto}
+.diff-line{display:flex;padding:2px 16px;white-space:pre-wrap;word-break:break-word}
+.diff-line-add{background:rgba(34,197,94,.14);color:#86efac}
+.diff-line-del{background:rgba(239,68,68,.14);color:#fca5a5}
+.diff-line-same{color:#94a3b8}
+.diff-gutter{width:38px;flex-shrink:0;color:#475569;user-select:none}
+.diff-sign{width:20px;flex-shrink:0;font-weight:700;user-select:none}
+
+.related-cluster{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);align-items:center}
+.related-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:#7dd3fc;font-size:13px;font-weight:600;text-decoration:none;transition:all .2s}
+.related-pill:hover{background:rgba(56,189,248,.2);color:#fff}
+
+.tool-article{width:min(1000px,calc(100% - 32px));margin:70px auto 90px}
+.tool-article .article-card{background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.12);border-radius:24px;padding:38px;box-shadow:0 22px 55px rgba(0,0,0,.16)}
+.tool-article .article-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;color:#93c5fd;background:rgba(59,130,246,.10);border:1px solid rgba(96,165,250,.16);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.tool-article h2{color:#f8fafc;font-size:26px;line-height:1.3;margin:32px 0 14px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:8px}
+.tool-article h2:first-of-type{margin-top:8px}
+.tool-article p,.tool-article li{color:#94a3b8;font-size:15px;line-height:1.85}
+.tool-article ul,.tool-article ol{margin:12px 0 20px 24px}
+.tool-article li{margin-bottom:8px}
+.code-block{background:rgba(2,6,23,.9);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px 20px;font-family:'Courier New',monospace;font-size:13px;color:#7dd3fc;margin:12px 0 20px;overflow-x:auto;white-space:pre}
+
+.faq-box{margin-top:36px}
+.faq-item{border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:12px;overflow:hidden;background:rgba(15,23,42,.4)}
+.faq-question{padding:18px 22px;font-weight:700;color:#f8fafc;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.faq-question:hover{color:#38bdf8}
+.faq-answer{padding:0 22px 18px;color:#94a3b8;font-size:14.5px;line-height:1.75;display:none}
+.faq-item.active .faq-answer{display:block}
+.faq-item.active .faq-question i{transform:rotate(180deg)}
+
+.share-section{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.share-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;color:#fff;text-decoration:none;transition:opacity .2s}
+.share-btn:hover{opacity:.88}
+.share-wa{background:#25d366}
+.share-tw{background:#1da1f2}
+.share-cp{background:#475569;cursor:pointer;border:none}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="tool-page">
+  <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="separator">›</span>
+    <a href="/utility-tools/">Utility Tools</a><span class="separator">›</span>
+    <span>Text Diff Checker</span>
+  </nav>
+
+  <div class="tool-header">
+    <div style="background:rgba(56,189,248,.12);color:#38bdf8;display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;font-size:28px;margin-bottom:16px;">
+      <i class="fa-solid fa-code-compare"></i>
+    </div>
+    <h1>Text Diff Checker — Compare Two Texts Online</h1>
+    <p>Instantly find the difference between two texts, lists, essays, or code snippets. Green highlights show additions, red shows deletions — 100% private in your browser.</p>
+  </div>
+
+  <div class="diff-box">
+    <div class="options-row">
+      <span style="font-size:13px;font-weight:700;color:#e2e8f0;"><i class="fa-solid fa-sliders"></i>&nbsp; Options:</span>
+      <label class="opt-label"><input type="checkbox" id="ignoreWhitespace"> Ignore extra whitespace</label>
+      <label class="opt-label"><input type="checkbox" id="ignoreCase"> Ignore case (A = a)</label>
+      <label class="opt-label"><input type="checkbox" id="onlyDiffs"> Show only changed lines</label>
+    </div>
+
+    <div class="io-grid">
+      <div class="io-pane">
+        <label>
+          <span><i class="fa-solid fa-file-lines"></i>&nbsp; Original Text</span>
+          <label class="mini-upload" for="fileLeft"><i class="fa-solid fa-upload"></i> Load .txt<input type="file" id="fileLeft" accept=".txt,.md,.csv,.json,.py,.js,.html" style="display:none"></label>
+        </label>
+        <textarea id="textLeft" placeholder="Paste original text here..."></textarea>
+      </div>
+      <div class="io-pane">
+        <label>
+          <span><i class="fa-solid fa-file-pen"></i>&nbsp; Modified Text</span>
+          <label class="mini-upload" for="fileRight"><i class="fa-solid fa-upload"></i> Load .txt<input type="file" id="fileRight" accept=".txt,.md,.csv,.json,.py,.js,.html" style="display:none"></label>
+        </label>
+        <textarea id="textRight" placeholder="Paste modified text here..."></textarea>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button type="button" class="btn-compare" id="compareBtn"><i class="fa-solid fa-code-compare"></i> Compare Texts</button>
+      <button type="button" class="btn-sec" id="swapBtn"><i class="fa-solid fa-right-left"></i> Swap</button>
+      <button type="button" class="btn-sec" id="copyDiffBtn"><i class="fa-regular fa-copy"></i> Copy Diff</button>
+      <button type="button" class="btn-sec" id="clearBtn"><i class="fa-solid fa-trash-can"></i> Clear</button>
+    </div>
+
+    <div class="diff-stats" id="diffStats">
+      <span class="stat-add"><i class="fa-solid fa-plus"></i> Added: <b id="addCount">0</b></span>
+      <span class="stat-del"><i class="fa-solid fa-minus"></i> Removed: <b id="delCount">0</b></span>
+      <span class="stat-same"><i class="fa-solid fa-equals"></i> Unchanged: <b id="sameCount">0</b></span>
+    </div>
+
+    <div class="diff-output" id="diffOutput"></div>
+
+    <div class="related-cluster">
+      <span style="font-size:13px;color:#94a3b8;font-weight:600;">Related Text Tools:</span>
+      <a href="/case-converter" class="related-pill"><i class="fa-solid fa-font"></i> Case Converter</a>
+      <a href="/remove-empty-lines" class="related-pill"><i class="fa-solid fa-align-left"></i> Remove Empty Lines</a>
+      <a href="/word-counter" class="related-pill"><i class="fa-solid fa-calculator"></i> Word Counter</a>
+    </div>
+  </div>
+
+  <article class="tool-article">
+    <div class="article-card">
+      <span class="article-badge"><i class="fa-solid fa-book-open"></i> Complete Text Comparison Guide</span>
+
+      <h2>How to Compare Two Texts Online Without Saving Data</h2>
+      <p>
+        Whether you are proofreading two drafts of a contract, checking changes in a student essay, comparing two email lists, or debugging code configs, manually scanning line-by-line is slow and error-prone. ToolSume's <strong>Text Diff Checker</strong> uses a Longest Common Subsequence (LCS) diff algorithm directly inside your browser to pinpoint every added and removed line in milliseconds.
+      </p>
+
+      <h2>Common Ways to Compare Text Offline</h2>
+      <ul>
+        <li><strong>Microsoft Word:</strong> Go to <em>Review → Compare → Compare two versions of a document</em> to generate a redline track-changes view.</li>
+        <li><strong>Notepad++ (Windows):</strong> Install the free <em>Compare</em> plugin via Plugins Admin, open both files, and press <code>Ctrl + Alt + C</code>.</li>
+        <li><strong>Git / Command Line:</strong> Run <code>diff -u file1.txt file2.txt</code> on Linux/macOS or <code>git diff --no-index a.txt b.txt</code>.</li>
+      </ul>
+
+      <h3>Compare Two Texts in Python (difflib)</h3>
+      <div class="code-block">import difflib
+
+text1 = open("old.txt").readlines()
+text2 = open("new.txt").readlines()
+
+for line in difflib.unified_diff(text1, text2, fromfile="old.txt", tofile="new.txt"):
+    print(line, end="")</div>
+
+      <div class="faq-box">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item active">
+          <div class="faq-question">Can I compare two lists (like emails or keywords)? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">Yes! Paste one list in the left box and the second list in the right box, then click Compare Texts to see which items were added or removed.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Are my confidential documents uploaded anywhere? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">No. Everything executes client-side in your browser tab — zero data leaves your device.</div>
+        </div>
+      </div>
+
+      <div class="share-section">
+        <span style="font-size:14px;font-weight:700;color:#cbd5e1;">Share this tool:</span>
+        <a class="share-btn share-wa" href="https://api.whatsapp.com/send?text=Free%20Text%20Diff%20Checker%20Online%3A%20https%3A%2F%2Ftoolsume.com%2Ftext-diff-checker" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a class="share-btn share-tw" href="https://twitter.com/intent/tweet?text=Compare%20two%20texts%20online%20free%3A&url=https%3A%2F%2Ftoolsume.com%2Ftext-diff-checker" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i> Twitter</a>
+        <button type="button" class="share-btn share-cp" id="copyShareBtn"><i class="fa-solid fa-link"></i> Copy Link</button>
+      </div>
+    </div>
+  </article>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const textLeft = document.getElementById("textLeft");
+  const textRight = document.getElementById("textRight");
+  const compareBtn = document.getElementById("compareBtn");
+  const swapBtn = document.getElementById("swapBtn");
+  const copyDiffBtn = document.getElementById("copyDiffBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const diffStats = document.getElementById("diffStats");
+  const diffOutput = document.getElementById("diffOutput");
+
+  let lastDiffText = "";
+
+  function loadFile(inputEl, targetArea) {
+    inputEl.addEventListener("change", function () {
+      const f = this.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = e => { targetArea.value = e.target.result; };
+      r.readAsText(f, "UTF-8");
+    });
+  }
+  loadFile(document.getElementById("fileLeft"), textLeft);
+  loadFile(document.getElementById("fileRight"), textRight);
+
+  function normalizeLine(s, ignoreWs, ignoreCase) {
+    let res = s;
+    if (ignoreWs) res = res.replace(/\s+/g, " ").trim();
+    if (ignoreCase) res = res.toLowerCase();
+    return res;
+  }
+
+  // LCS line-by-line diff
+  function computeLCSDiff(aLines, bLines, ignoreWs, ignoreCase) {
+    const n = aLines.length, m = bLines.length;
+    const dp = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) {
+      const na = normalizeLine(aLines[i], ignoreWs, ignoreCase);
+      for (let j = m - 1; j >= 0; j--) {
+        if (na === normalizeLine(bLines[j], ignoreWs, ignoreCase)) {
+          dp[i][j] = 1 + dp[i + 1][j + 1];
+        } else {
+          dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
+        }
+      }
+    }
+    const ops = [];
+    let i = 0, j = 0;
+    while (i < n && j < m) {
+      if (normalizeLine(aLines[i], ignoreWs, ignoreCase) === normalizeLine(bLines[j], ignoreWs, ignoreCase)) {
+        ops.push({ type: "same", text: bLines[j], lineA: i + 1, lineB: j + 1 });
+        i++; j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        ops.push({ type: "del", text: aLines[i], lineA: i + 1 });
+        i++;
+      } else {
+        ops.push({ type: "add", text: bLines[j], lineB: j + 1 });
+        j++;
+      }
+    }
+    while (i < n) { ops.push({ type: "del", text: aLines[i], lineA: i + 1 }); i++; }
+    while (j < m) { ops.push({ type: "add", text: bLines[j], lineB: j + 1 }); j++; }
+    return ops;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function runDiff() {
+    const a = textLeft.value.split(/\r?\n/);
+    const b = textRight.value.split(/\r?\n/);
+    const ignoreWs = document.getElementById("ignoreWhitespace").checked;
+    const ignoreCase = document.getElementById("ignoreCase").checked;
+    const onlyDiffs = document.getElementById("onlyDiffs").checked;
+
+    const ops = computeLCSDiff(a, b, ignoreWs, ignoreCase);
+    let adds = 0, dels = 0, sames = 0;
+    const htmlParts = [];
+    const rawParts = [];
+
+    ops.forEach(op => {
+      if (op.type === "add") {
+        adds++;
+        rawParts.push("+ " + op.text);
+        htmlParts.push(`<div class="diff-line diff-line-add"><span class="diff-gutter">${op.lineB}</span><span class="diff-sign">+</span><span>${escapeHtml(op.text)}</span></div>`);
+      } else if (op.type === "del") {
+        dels++;
+        rawParts.push("- " + op.text);
+        htmlParts.push(`<div class="diff-line diff-line-del"><span class="diff-gutter">${op.lineA}</span><span class="diff-sign">-</span><span>${escapeHtml(op.text)}</span></div>`);
+      } else {
+        sames++;
+        if (!onlyDiffs) {
+          rawParts.push("  " + op.text);
+          htmlParts.push(`<div class="diff-line diff-line-same"><span class="diff-gutter">${op.lineB}</span><span class="diff-sign"> </span><span>${escapeHtml(op.text)}</span></div>`);
+        }
+      }
+    });
+
+    lastDiffText = rawParts.join("\n");
+    document.getElementById("addCount").textContent = adds;
+    document.getElementById("delCount").textContent = dels;
+    document.getElementById("sameCount").textContent = sames;
+    diffStats.style.display = "flex";
+    diffOutput.innerHTML = htmlParts.length ? htmlParts.join("") : '<div class="diff-line diff-line-same">No differences found! Both texts are identical.</div>';
+    diffOutput.style.display = "block";
+  }
+
+  compareBtn.addEventListener("click", runDiff);
+
+  swapBtn.addEventListener("click", function () {
+    const tmp = textLeft.value;
+    textLeft.value = textRight.value;
+    textRight.value = tmp;
+    if (diffOutput.style.display === "block") runDiff();
+  });
+
+  copyDiffBtn.addEventListener("click", function () {
+    if (!lastDiffText) return;
+    navigator.clipboard.writeText(lastDiffText).then(() => {
+      copyDiffBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+      setTimeout(() => copyDiffBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy Diff', 2000);
+    });
+  });
+
+  clearBtn.addEventListener("click", function () {
+    textLeft.value = "";
+    textRight.value = "";
+    diffStats.style.display = "none";
+    diffOutput.style.display = "none";
+    lastDiffText = "";
+  });
+
+  document.querySelectorAll(".faq-question").forEach(q => {
+    q.addEventListener("click", function () { this.parentElement.classList.toggle("active"); });
+  });
+
+  const shareBtn = document.getElementById("copyShareBtn");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText("https://toolsume.com/text-diff-checker").then(() => {
+        shareBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+        setTimeout(() => shareBtn.innerHTML = '<i class="fa-solid fa-link"></i> Copy Link', 2000);
+      });
+    });
+  }
+});
+</script>
+{% endblock %}
