@@ -192,6 +192,7 @@ def robots_txt():
 Allow: /
 Allow: /compress-image-to-20kb-50kb
 Allow: /passport-photo-resizer
+Allow: /signature-resizer
 Allow: /compress-image-to-50kb
 Allow: /compress-image-to-20kb
 Allow: /compress-pdf
@@ -338,6 +339,7 @@ def sitemap():
         ("compressor", "0.9", "weekly"),
         ("compress-image-to-20kb-50kb", "0.9", "weekly"),
         ("passport-photo-resizer", "0.9", "weekly"),
+        ("signature-resizer", "0.9", "weekly"),
         ("remover", "0.9", "weekly"),
         ("crop-image", "0.8", "weekly"),
         ("rotate-image", "0.7", "monthly"),
@@ -393,6 +395,10 @@ def index():
 @app.route("/compressor")
 def compressor():
     return render_template("tools/compressor.html")
+
+@app.route("/signature-resizer")
+def signature_resizer():
+    return render_template("tools/signature_resizer.html")
 
 @app.route("/passport-photo-resizer")
 def passport_photo_resizer():
