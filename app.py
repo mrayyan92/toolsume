@@ -191,6 +191,7 @@ def robots_txt():
     robots_content = """User-agent: *
 Allow: /
 Allow: /compress-image-to-20kb-50kb
+Allow: /passport-photo-resizer
 Allow: /compress-image-to-50kb
 Allow: /compress-image-to-20kb
 Allow: /compress-pdf
@@ -336,6 +337,7 @@ def sitemap():
         ("add-page-numbers", "0.7", "monthly"),
         ("compressor", "0.9", "weekly"),
         ("compress-image-to-20kb-50kb", "0.9", "weekly"),
+        ("passport-photo-resizer", "0.9", "weekly"),
         ("remover", "0.9", "weekly"),
         ("crop-image", "0.8", "weekly"),
         ("rotate-image", "0.7", "monthly"),
@@ -391,6 +393,10 @@ def index():
 @app.route("/compressor")
 def compressor():
     return render_template("tools/compressor.html")
+
+@app.route("/passport-photo-resizer")
+def passport_photo_resizer():
+    return render_template("tools/passport_photo_resizer.html")
 
 @app.route("/compress-image-to-20kb-50kb")
 def compress_image_to_kb():
