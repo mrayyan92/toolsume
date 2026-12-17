@@ -198,6 +198,7 @@ Allow: /compress-image-to-20kb
 Allow: /compress-pdf
 Allow: /compress-pdf-to-100kb-200kb
 Allow: /image-to-pdf-under-100kb
+Allow: /age-calculator
 Allow: /image-to-text
 Allow: /remove-empty-lines
 
@@ -283,6 +284,10 @@ def llms_txt():
 
 # ================= REMOVE EMPTY LINES =================
 
+@app.route("/age-calculator")
+def age_calculator():
+    return render_template("tools/age_calculator.html")
+
 @app.route("/text-diff-checker")
 def text_diff_checker():
     return render_template("tools/text_diff_checker.html")
@@ -362,6 +367,7 @@ def sitemap():
         ("qr-scanner", "0.7", "monthly"),
         ("word-counter", "0.7", "monthly"),
         ("text-diff-checker", "0.9", "weekly"),
+        ("age-calculator", "0.9", "weekly"),
         ("case-converter", "0.9", "weekly"),
         ("csv-to-json", "0.9", "weekly"),
         ("json-to-csv", "0.9", "weekly"),

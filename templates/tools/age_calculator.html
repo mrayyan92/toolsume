@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+
+{% block title %}Age Calculator Online Free — Exact Years, Months, Days for Govt Exams | ToolSume{% endblock %}
+{% block og_title %}Age Calculator Online Free — Govt Exam Cut-Off Date Calculator | ToolSume{% endblock %}
+{% block twitter_title %}Age Calculator Online Free | ToolSume{% endblock %}
+
+{% block seo_description %}
+<meta name="description" content="Free online Age Calculator to calculate exact age in years, months, and days from Date of Birth to any exam cut-off date. Includes UPSC, SSC, CSS, PMS & job eligibility checker.">
+<meta name="keywords" content="age calculator online, age calculator for govt exam, calculate age from date of birth, exact age calculator years months days, upsc ssc age calculator, cut off date age calculator">
+{% endblock %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://toolsume.com/"},
+        {"@type":"ListItem","position":2,"name":"Utility Tools","item":"https://toolsume.com/utility-tools/"},
+        {"@type":"ListItem","position":3,"name":"Age Calculator","item":"https://toolsume.com/age-calculator"}
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Age Calculator — ToolSume",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All (Web Browser)",
+      "url": "https://toolsume.com/age-calculator",
+      "offers": {"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "description": "Free online age calculator for government exams and official forms. Calculate exact age in years, months, and days on any cut-off date."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How to calculate exact age for government exams like UPSC, SSC, or CSS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter your Date of Birth in the first box, then set 'Age at the Date of' to the official notification cut-off date (for example, 1st January or 1st August). Click Calculate Age to get your exact years, months, and days plus eligibility check."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this age calculator account for leap years?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! ToolSume uses exact calendar-month lengths including 28/29 days for February in leap years so your total days and years-months-days breakdown are 100% accurate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to calculate age in Excel from Date of Birth?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use Excel's DATEDIF formula: =DATEDIF(A1, TODAY(), \"Y\") & \" Years, \" & DATEDIF(A1, TODAY(), \"YM\") & \" Months, \" & DATEDIF(A1, TODAY(), \"MD\") & \" Days\"."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+.tool-page{width:min(1180px,calc(100% - 32px));margin:40px auto 80px}
+.seo-breadcrumbs{display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;margin-bottom:24px}
+.seo-breadcrumbs a{color:#94a3b8;text-decoration:none;transition:color .2s}
+.seo-breadcrumbs a:hover{color:#38bdf8}
+.seo-breadcrumbs .separator{color:#475569}
+.tool-header{text-align:center;margin-bottom:32px}
+.tool-header h1{font-size:clamp(24px,4vw,36px);font-weight:800;color:#f8fafc;margin:0 0 12px}
+.tool-header p{color:#94a3b8;font-size:16px;max-width:780px;margin:0 auto;line-height:1.6}
+
+.age-box{background:rgba(15,23,42,.7);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:32px;box-shadow:0 20px 50px rgba(0,0,0,.4);backdrop-filter:blur(16px)}
+
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}
+@media(max-width:768px){.input-grid{grid-template-columns:1fr}}
+
+.field-card{background:rgba(2,6,23,.55);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px}
+.field-card label{display:block;font-size:13px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.date-input{width:100%;background:rgba(15,23,42,.95);border:1px solid rgba(255,255,255,.15);border-radius:10px;color:#f8fafc;padding:12px 14px;font-size:15px;font-weight:600;box-sizing:border-box;color-scheme:dark}
+.date-input:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.18)}
+
+.cutoff-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cutoff-pill{background:rgba(30,41,59,.85);border:1px solid rgba(255,255,255,.1);color:#cbd5e1;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.cutoff-pill:hover{border-color:#38bdf8;color:#fff}
+
+.elig-bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 18px;background:rgba(2,6,23,.45);border:1px solid rgba(255,255,255,.06);border-radius:14px;margin-bottom:20px}
+.elig-bar label{font-size:13px;font-weight:600;color:#cbd5e1;display:flex;align-items:center;gap:8px}
+.num-input{width:76px;background:rgba(15,23,42,.95);border:1px solid rgba(255,255,255,.14);color:#f8fafc;border-radius:8px;padding:7px 10px;font-size:14px;font-weight:700;text-align:center}
+
+.action-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.btn-calc{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#2563eb,#0284c7);color:#fff;font-weight:700;padding:14px 28px;border-radius:12px;border:none;cursor:pointer;font-size:15px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+.btn-reset{display:inline-flex;align-items:center;gap:8px;background:rgba(51,65,85,.8);color:#cbd5e1;padding:14px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.1);cursor:pointer;font-size:14px;font-weight:600}
+
+.result-panel{display:none;background:rgba(2,6,23,.65);border:1px solid rgba(56,189,248,.25);border-radius:18px;padding:24px}
+.main-age{text-align:center;margin-bottom:22px}
+.main-age-label{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:6px}
+.main-age-value{font-size:clamp(26px,4vw,38px);font-weight:800;color:#38bdf8}
+.elig-badge{display:inline-block;margin-top:10px;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:700}
+.elig-pass{background:rgba(34,197,94,.2);color:#4ade80;border:1px solid rgba(34,197,94,.35)}
+.elig-fail{background:rgba(239,68,68,.2);color:#f87171;border:1px solid rgba(239,68,68,.35)}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat-card{background:rgba(15,23,42,.85);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:14px;text-align:center}
+.stat-card b{display:block;font-size:20px;color:#f8fafc;margin-bottom:4px}
+.stat-card span{font-size:12px;color:#94a3b8}
+
+.related-cluster{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);align-items:center}
+.related-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:#7dd3fc;font-size:13px;font-weight:600;text-decoration:none;transition:all .2s}
+.related-pill:hover{background:rgba(56,189,248,.2);color:#fff}
+
+.tool-article{width:min(1000px,calc(100% - 32px));margin:70px auto 90px}
+.tool-article .article-card{background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.12);border-radius:24px;padding:38px;box-shadow:0 22px 55px rgba(0,0,0,.16)}
+.tool-article .article-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;color:#93c5fd;background:rgba(59,130,246,.10);border:1px solid rgba(96,165,250,.16);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.tool-article h2{color:#f8fafc;font-size:26px;line-height:1.3;margin:32px 0 14px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:8px}
+.tool-article h2:first-of-type{margin-top:8px}
+.tool-article p,.tool-article li{color:#94a3b8;font-size:15px;line-height:1.85}
+.tool-article ul,.tool-article ol{margin:12px 0 20px 24px}
+.tool-article li{margin-bottom:8px}
+.code-block{background:rgba(2,6,23,.9);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px 20px;font-family:'Courier New',monospace;font-size:13px;color:#7dd3fc;margin:12px 0 20px;overflow-x:auto;white-space:pre}
+
+.faq-box{margin-top:36px}
+.faq-item{border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:12px;overflow:hidden;background:rgba(15,23,42,.4)}
+.faq-question{padding:18px 22px;font-weight:700;color:#f8fafc;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.faq-question:hover{color:#38bdf8}
+.faq-answer{padding:0 22px 18px;color:#94a3b8;font-size:14.5px;line-height:1.75;display:none}
+.faq-item.active .faq-answer{display:block}
+.faq-item.active .faq-question i{transform:rotate(180deg)}
+
+.share-section{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.share-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;color:#fff;text-decoration:none;transition:opacity .2s}
+.share-btn:hover{opacity:.88}
+.share-wa{background:#25d366}
+.share-tw{background:#1da1f2}
+.share-cp{background:#475569;cursor:pointer;border:none}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="tool-page">
+  <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="separator">›</span>
+    <a href="/utility-tools/">Utility Tools</a><span class="separator">›</span>
+    <span>Age Calculator</span>
+  </nav>
+
+  <div class="tool-header">
+    <div style="background:rgba(56,189,248,.12);color:#38bdf8;display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;font-size:28px;margin-bottom:16px;">
+      <i class="fa-solid fa-calendar-days"></i>
+    </div>
+    <h1>Age Calculator for Govt Exams &amp; Forms</h1>
+    <p>Calculate your exact age in Years, Months, and Days from Date of Birth to today or any official exam cut-off date, plus check job age eligibility instantly.</p>
+  </div>
+
+  <div class="age-box">
+    <div class="input-grid">
+      <div class="field-card">
+        <label for="dobInput"><i class="fa-solid fa-cake-candles"></i> Date of Birth</label>
+        <input type="date" id="dobInput" class="date-input">
+      </div>
+      <div class="field-card">
+        <label for="targetDateInput"><i class="fa-solid fa-calendar-check"></i> Age at the Date of (Cut-off Date)</label>
+        <input type="date" id="targetDateInput" class="date-input">
+        <div class="cutoff-pills">
+          <button type="button" class="cutoff-pill" data-date="today">Today</button>
+          <button type="button" class="cutoff-pill" data-date="2027-01-01">1 Jan 2027</button>
+          <button type="button" class="cutoff-pill" data-date="2027-07-01">1 Jul 2027</button>
+          <button type="button" class="cutoff-pill" data-date="2027-08-01">1 Aug 2027</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="elig-bar">
+      <span style="font-size:13px;font-weight:700;color:#e2e8f0;"><i class="fa-solid fa-user-check"></i> Optional Exam Eligibility Limit:</span>
+      <label>Min Age: <input type="number" id="minAge" class="num-input" placeholder="18" min="0" max="100"></label>
+      <label>Max Age: <input type="number" id="maxAge" class="num-input" placeholder="30" min="0" max="100"></label>
+    </div>
+
+    <div class="action-row">
+      <button type="button" class="btn-calc" id="calcBtn"><i class="fa-solid fa-calculator"></i> Calculate Exact Age</button>
+      <button type="button" class="btn-reset" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+    </div>
+
+    <div class="result-panel" id="resultPanel">
+      <div class="main-age">
+        <div class="main-age-label">Your Exact Age</div>
+        <div class="main-age-value" id="mainAgeText">0 Years, 0 Months, 0 Days</div>
+        <div id="eligStatus"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><b id="totalMonths">0</b><span>Total Months</span></div>
+        <div class="stat-card"><b id="totalWeeks">0</b><span>Total Weeks</span></div>
+        <div class="stat-card"><b id="totalDays">0</b><span>Total Days</span></div>
+        <div class="stat-card"><b id="nextBday">0 days</b><span>Next Birthday</span></div>
+        <div class="stat-card"><b id="bornDay">-</b><span>Born On</span></div>
+      </div>
+    </div>
+
+    <div class="related-cluster">
+      <span style="font-size:13px;color:#94a3b8;font-weight:600;">Related Exam &amp; Form Tools:</span>
+      <a href="/passport-photo-resizer" class="related-pill"><i class="fa-solid fa-id-card"></i> Passport Photo Maker</a>
+      <a href="/signature-resizer" class="related-pill"><i class="fa-solid fa-signature"></i> Signature Resizer (10-20KB)</a>
+      <a href="/image-to-pdf-under-100kb" class="related-pill"><i class="fa-solid fa-file-pdf"></i> Image to PDF Under 100KB</a>
+    </div>
+  </div>
+
+  <article class="tool-article">
+    <div class="article-card">
+      <span class="article-badge"><i class="fa-solid fa-book-open"></i> Exam Age Calculation Guide</span>
+
+      <h2>Why Exam Portals Ask for Age on a Specific Cut-Off Date</h2>
+      <p>
+        Most government recruitment commissions (UPSC, SSC, IBPS, FPSC, PPSC, State PSCs) calculate candidate eligibility using a fixed reference date such as <strong>1st January</strong>, <strong>1st July</strong>, or <strong>1st August</strong> of the exam year rather than the day you submit the form. Even a 1-day difference can determine eligibility.
+      </p>
+
+      <h2>Excel &amp; Google Sheets Formula for Exact Age</h2>
+      <div class="code-block">=DATEDIF(A1, B1, "Y") &amp; " Years, " &amp; DATEDIF(A1, B1, "YM") &amp; " Months, " &amp; DATEDIF(A1, B1, "MD") &amp; " Days"</div>
+
+      <div class="faq-box">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item active">
+          <div class="faq-question">How accurate is this age calculator for leap years? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">It uses actual calendar month days including February 29 in leap years, matching standard government portal calculations.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Is my date of birth stored anywhere? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">No. All calculations happen locally in your browser.</div>
+        </div>
+      </div>
+
+      <div class="share-section">
+        <span style="font-size:14px;font-weight:700;color:#cbd5e1;">Share this tool:</span>
+        <a class="share-btn share-wa" href="https://api.whatsapp.com/send?text=Free%20Age%20Calculator%20for%20Govt%20Exams%3A%20https%3A%2F%2Ftoolsume.com%2Fage-calculator" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a class="share-btn share-tw" href="https://twitter.com/intent/tweet?text=Free%20Age%20Calculator%20for%20Govt%20Exams%3A&url=https%3A%2F%2Ftoolsume.com%2Fage-calculator" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i> Twitter</a>
+        <button type="button" class="share-btn share-cp" id="copyShareBtn"><i class="fa-solid fa-link"></i> Copy Link</button>
+      </div>
+    </div>
+  </article>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const dobInput = document.getElementById("dobInput");
+  const targetDateInput = document.getElementById("targetDateInput");
+  const minAgeInput = document.getElementById("minAge");
+  const maxAgeInput = document.getElementById("maxAge");
+  const calcBtn = document.getElementById("calcBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const resultPanel = document.getElementById("resultPanel");
+
+  function todayISO() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  targetDateInput.value = todayISO();
+
+  document.querySelectorAll(".cutoff-pill").forEach(btn => {
+    btn.addEventListener("click", function () {
+      const val = this.getAttribute("data-date");
+      targetDateInput.value = val === "today" ? todayISO() : val;
+      if (dobInput.value) calculateAge();
+    });
+  });
+
+  function calculateAge() {
+    if (!dobInput.value || !targetDateInput.value) {
+      alert("Please select both Date of Birth and Cut-off Date.");
+      return;
+    }
+    const dob = new Date(dobInput.value + "T00:00:00");
+    const target = new Date(targetDateInput.value + "T00:00:00");
+
+    if (target < dob) {
+      alert("Cut-off date must be after Date of Birth.");
+      return;
+    }
+
+    let years = target.getFullYear() - dob.getFullYear();
+    let months = target.getMonth() - dob.getMonth();
+    let days = target.getDate() - dob.getDate();
+
+    if (days < 0) {
+      months--;
+      const prevMonthDays = new Date(target.getFullYear(), target.getMonth(), 0).getDate();
+      days += prevMonthDays;
+    }
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+
+    document.getElementById("mainAgeText").textContent = `${years} Years, ${months} Months, ${days} Days`;
+
+    const diffDays = Math.floor((target - dob) / 86400000);
+    document.getElementById("totalMonths").textContent = (years * 12 + months).toLocaleString();
+    document.getElementById("totalWeeks").textContent = Math.floor(diffDays / 7).toLocaleString();
+    document.getElementById("totalDays").textContent = diffDays.toLocaleString();
+
+    const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    document.getElementById("bornDay").textContent = weekdays[dob.getDay()];
+
+    let nextBday = new Date(target.getFullYear(), dob.getMonth(), dob.getDate());
+    if (nextBday <= target) nextBday.setFullYear(target.getFullYear() + 1);
+    const daysToBday = Math.ceil((nextBday - target) / 86400000);
+    document.getElementById("nextBday").textContent = daysToBday + " days";
+
+    const eligEl = document.getElementById("eligStatus");
+    const minA = parseInt(minAgeInput.value, 10);
+    const maxA = parseInt(maxAgeInput.value, 10);
+    if (!isNaN(minA) || !isNaN(maxA)) {
+      const tooYoung = !isNaN(minA) && years < minA;
+      const tooOld = !isNaN(maxA) && (years > maxA || (years === maxA && (months > 0 || days > 0)));
+      if (!tooYoung && !tooOld) {
+        eligEl.innerHTML = '<span class="elig-badge elig-pass"><i class="fa-solid fa-circle-check"></i> ELIGIBLE for this age limit</span>';
+      } else {
+        eligEl.innerHTML = '<span class="elig-badge elig-fail"><i class="fa-solid fa-circle-xmark"></i> NOT ELIGIBLE for this age limit</span>';
+      }
+    } else {
+      eligEl.innerHTML = "";
+    }
+
+    resultPanel.style.display = "block";
+  }
+
+  calcBtn.addEventListener("click", calculateAge);
+  resetBtn.addEventListener("click", () => {
+    dobInput.value = "";
+    targetDateInput.value = todayISO();
+    minAgeInput.value = "";
+    maxAgeInput.value = "";
+    resultPanel.style.display = "none";
+  });
+
+  document.querySelectorAll(".faq-question").forEach(q => {
+    q.addEventListener("click", function () { this.parentElement.classList.toggle("active"); });
+  });
+
+  const shareBtn = document.getElementById("copyShareBtn");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText("https://toolsume.com/age-calculator").then(() => {
+        shareBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+        setTimeout(() => shareBtn.innerHTML = '<i class="fa-solid fa-link"></i> Copy Link', 2000);
+      });
+    });
+  }
+});
+</script>
+{% endblock %}
