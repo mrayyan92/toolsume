@@ -197,6 +197,7 @@ Allow: /compress-image-to-50kb
 Allow: /compress-image-to-20kb
 Allow: /compress-pdf
 Allow: /compress-pdf-to-100kb-200kb
+Allow: /image-to-pdf-under-100kb
 Allow: /image-to-text
 Allow: /remove-empty-lines
 
@@ -328,6 +329,7 @@ def sitemap():
         ("split-pdf", "0.9", "weekly"),
         ("compress-pdf", "0.9", "weekly"),
         ("compress-pdf-to-100kb-200kb", "0.9", "weekly"),
+        ("image-to-pdf-under-100kb", "0.9", "weekly"),
         ("rotate-pdf", "0.7", "weekly"),
         ("watermark-pdf", "0.7", "monthly"),
         ("protect-pdf", "0.7", "monthly"),
@@ -2039,6 +2041,10 @@ def convert_pdf_jpg():
 def compress_pdf():
     return render_template("tools/compress_pdf.html")
 
+
+@app.route("/image-to-pdf-under-100kb")
+def image_to_pdf_under_100kb():
+    return render_template("tools/image_to_pdf_under_kb.html")
 
 @app.route("/compress-pdf-to-100kb-200kb")
 def compress_pdf_to_100kb_200kb():
