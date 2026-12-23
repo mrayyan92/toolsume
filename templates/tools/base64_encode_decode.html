@@ -1,0 +1,336 @@
+{% extends "base.html" %}
+
+{% block title %}Base64 Encode & Decode Online Free — Text & Image to Base64 | ToolSume{% endblock %}
+{% block og_title %}Base64 Encode & Decode Online Free — Text & Image | ToolSume{% endblock %}
+{% block twitter_title %}Base64 Encode & Decode Online Free | ToolSume{% endblock %}
+
+{% block seo_description %}
+<meta name="description" content="Encode and decode Base64 strings online free with full UTF-8 support. Convert images (JPG, PNG, SVG, WebP) to Base64 Data URLs for HTML/CSS. 100% private client-side processing.">
+<meta name="keywords" content="base64 encode online, base64 decode online, image to base64 converter, base64 to text, base64 data url generator, base64 encode python command line, utf-8 base64 decoder">
+{% endblock %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://toolsume.com/"},
+        {"@type":"ListItem","position":2,"name":"Utility Tools","item":"https://toolsume.com/utility-tools/"},
+        {"@type":"ListItem","position":3,"name":"Base64 Encode / Decode","item":"https://toolsume.com/base64-encode-decode"}
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Base64 Encode & Decode — ToolSume",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All (Web Browser)",
+      "url": "https://toolsume.com/base64-encode-decode",
+      "offers": {"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "description": "Free online Base64 encoder and decoder for UTF-8 text and image-to-Base64 Data URLs."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How to encode or decode Base64 online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste your text into ToolSume's Base64 tool and click 'Encode to Base64', or paste a Base64 string and click 'Decode from Base64'. Unicode/UTF-8 characters and emojis are fully supported."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert an image to a Base64 Data URL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Switch to the 'Image → Base64' tab, upload any JPG, PNG, WebP, or SVG image, and copy the ready-to-use Data URL for HTML img tags or CSS background-image properties."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Base64 encryption?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Base64 is an encoding scheme, not encryption. Anyone can decode a Base64 string back to its original content, so never use it alone to hide passwords or secrets."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+.tool-page{width:min(1180px,calc(100% - 32px));margin:40px auto 80px}
+.seo-breadcrumbs{display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;margin-bottom:24px}
+.seo-breadcrumbs a{color:#94a3b8;text-decoration:none;transition:color .2s}
+.seo-breadcrumbs a:hover{color:#38bdf8}
+.seo-breadcrumbs .separator{color:#475569}
+.tool-header{text-align:center;margin-bottom:32px}
+.tool-header h1{font-size:clamp(24px,4vw,36px);font-weight:800;color:#f8fafc;margin:0 0 12px}
+.tool-header p{color:#94a3b8;font-size:16px;max-width:760px;margin:0 auto;line-height:1.6}
+
+.b64-box{background:rgba(15,23,42,.7);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:32px;box-shadow:0 20px 50px rgba(0,0,0,.4);backdrop-filter:blur(16px)}
+
+.tabs{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.tab-btn{background:rgba(30,41,59,.75);border:1px solid rgba(255,255,255,.09);color:#cbd5e1;padding:10px 20px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
+.tab-btn.active{background:linear-gradient(135deg,#2563eb,#0284c7);border-color:#38bdf8;color:#fff}
+
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}
+@media(max-width:768px){.io-grid{grid-template-columns:1fr}}
+.io-pane label{display:block;font-size:13px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.io-pane textarea{width:100% !important;max-width:100% !important;height:260px;background:rgba(2,6,23,.82) !important;border:1px solid rgba(255,255,255,.1) !important;border-radius:14px !important;color:#e2e8f0 !important;font-family:'Courier New',monospace;font-size:13px;line-height:1.6;padding:15px;resize:vertical;outline:none;box-sizing:border-box}
+.io-pane textarea:focus{border-color:#38bdf8 !important;box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+
+.action-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#2563eb,#0284c7);color:#fff;font-weight:700;padding:12px 22px;border-radius:12px;border:none;cursor:pointer;font-size:14px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+.btn-green{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:700;padding:12px 22px;border-radius:12px;border:none;cursor:pointer;font-size:14px}
+.btn-sec{display:inline-flex;align-items:center;gap:8px;background:rgba(51,65,85,.8);color:#cbd5e1;padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.1);cursor:pointer;font-size:14px;font-weight:600}
+.btn-clear{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#94a3b8;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.08);cursor:pointer;font-size:13px}
+
+.dropzone{border:2px dashed rgba(56,189,248,.35);background:rgba(56,189,248,.03);border-radius:18px;padding:34px 20px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:18px}
+.dropzone:hover{border-color:#38bdf8;background:rgba(56,189,248,.08)}
+.img-b64-out{width:100% !important;height:180px;background:rgba(2,6,23,.85) !important;border:1px solid rgba(255,255,255,.1) !important;border-radius:14px !important;color:#7dd3fc !important;font-family:'Courier New',monospace;font-size:12px;padding:14px;box-sizing:border-box;margin-bottom:14px}
+
+.related-cluster{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);align-items:center}
+.related-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:#7dd3fc;font-size:13px;font-weight:600;text-decoration:none;transition:all .2s}
+.related-pill:hover{background:rgba(56,189,248,.2);color:#fff}
+
+.tool-article{width:min(1000px,calc(100% - 32px));margin:70px auto 90px}
+.tool-article .article-card{background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.12);border-radius:24px;padding:38px;box-shadow:0 22px 55px rgba(0,0,0,.16)}
+.tool-article .article-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;color:#93c5fd;background:rgba(59,130,246,.10);border:1px solid rgba(96,165,250,.16);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.tool-article h2{color:#f8fafc;font-size:26px;line-height:1.3;margin:32px 0 14px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:8px}
+.tool-article h2:first-of-type{margin-top:8px}
+.tool-article p,.tool-article li{color:#94a3b8;font-size:15px;line-height:1.85}
+.code-block{background:rgba(2,6,23,.9);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px 20px;font-family:'Courier New',monospace;font-size:13px;color:#7dd3fc;margin:12px 0 20px;overflow-x:auto;white-space:pre}
+
+.faq-box{margin-top:36px}
+.faq-item{border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:12px;overflow:hidden;background:rgba(15,23,42,.4)}
+.faq-question{padding:18px 22px;font-weight:700;color:#f8fafc;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.faq-question:hover{color:#38bdf8}
+.faq-answer{padding:0 22px 18px;color:#94a3b8;font-size:14.5px;line-height:1.75;display:none}
+.faq-item.active .faq-answer{display:block}
+.faq-item.active .faq-question i{transform:rotate(180deg)}
+
+.share-section{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.share-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;color:#fff;text-decoration:none;transition:opacity .2s}
+.share-btn:hover{opacity:.88}
+.share-wa{background:#25d366}
+.share-tw{background:#1da1f2}
+.share-cp{background:#475569;cursor:pointer;border:none}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="tool-page">
+  <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="separator">›</span>
+    <a href="/utility-tools/">Utility Tools</a><span class="separator">›</span>
+    <span>Base64 Encode / Decode</span>
+  </nav>
+
+  <div class="tool-header">
+    <div style="background:rgba(56,189,248,.12);color:#38bdf8;display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;font-size:28px;margin-bottom:16px;">
+      <i class="fa-solid fa-key"></i>
+    </div>
+    <h1>Base64 Encode &amp; Decode Online Free</h1>
+    <p>Encode or decode UTF-8 text and convert images (JPG, PNG, SVG, WebP) into Base64 Data URLs instantly — 100% private in your browser.</p>
+  </div>
+
+  <div class="b64-box">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="textTab"><i class="fa-solid fa-align-left"></i> Text ⇄ Base64</button>
+      <button type="button" class="tab-btn" data-tab="imgTab"><i class="fa-solid fa-image"></i> Image → Base64 Data URL</button>
+    </div>
+
+    <!-- TEXT TAB -->
+    <div id="textTab" class="tab-panel active">
+      <div class="io-grid">
+        <div class="io-pane">
+          <label><i class="fa-solid fa-arrow-right-to-bracket"></i>&nbsp; Input Text / Base64</label>
+          <textarea id="textInput" placeholder="Enter plain text to encode, or Base64 string to decode..."></textarea>
+        </div>
+        <div class="io-pane">
+          <label><i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Output Result</label>
+          <textarea id="textOutput" placeholder="Encoded or decoded result will appear here..." readonly></textarea>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="encodeBtn"><i class="fa-solid fa-lock"></i> Encode to Base64</button>
+        <button type="button" class="btn-green" id="decodeBtn"><i class="fa-solid fa-lock-open"></i> Decode from Base64</button>
+        <button type="button" class="btn-sec" id="copyTextBtn"><i class="fa-regular fa-copy"></i> Copy Output</button>
+        <button type="button" class="btn-clear" id="clearTextBtn"><i class="fa-solid fa-trash-can"></i> Clear</button>
+      </div>
+    </div>
+
+    <!-- IMAGE TAB -->
+    <div id="imgTab" class="tab-panel">
+      <input type="file" id="imgInput" accept="image/*" style="display:none">
+      <div class="dropzone" onclick="document.getElementById('imgInput').click()">
+        <i class="fa-solid fa-cloud-arrow-up fa-2x" style="color:#38bdf8;margin-bottom:10px;"></i>
+        <h3 style="color:#f8fafc;margin:0 0 6px;">Click to Select an Image</h3>
+        <p style="color:#94a3b8;font-size:13.5px;margin:0;">Supports JPG, PNG, WebP, GIF, and SVG</p>
+      </div>
+      <div id="imgPreviewWrap" style="display:none;text-align:center;margin-bottom:14px;">
+        <img id="imgPreview" style="max-height:140px;border-radius:10px;border:1px solid rgba(255,255,255,.1);" alt="Preview">
+      </div>
+      <textarea id="imgB64Out" class="img-b64-out" placeholder="data:image/png;base64,... will appear here" readonly></textarea>
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="copyImgB64Btn"><i class="fa-regular fa-copy"></i> Copy Data URL</button>
+        <button type="button" class="btn-sec" id="copyImgTagBtn"><i class="fa-solid fa-code"></i> Copy &lt;img&gt; Tag</button>
+      </div>
+    </div>
+
+    <div class="related-cluster">
+      <span style="font-size:13px;color:#94a3b8;font-weight:600;">Related Developer Tools:</span>
+      <a href="/json-formatter" class="related-pill"><i class="fa-solid fa-code"></i> JSON Formatter &amp; Validator</a>
+      <a href="/json-to-csv" class="related-pill"><i class="fa-solid fa-table"></i> JSON to CSV Converter</a>
+      <a href="/text-diff-checker" class="related-pill"><i class="fa-solid fa-code-compare"></i> Text Diff Checker</a>
+    </div>
+  </div>
+
+  <article class="tool-article">
+    <div class="article-card">
+      <span class="article-badge"><i class="fa-solid fa-book-open"></i> Developer Reference</span>
+
+      <h2>Base64 in Python, Linux CLI &amp; JavaScript</h2>
+      <div class="code-block"># Python
+import base64
+encoded = base64.b64encode(b"Hello ToolSume").decode("utf-8")
+decoded = base64.b64decode(encoded).decode("utf-8")
+
+# Linux / macOS Terminal
+echo -n "Hello ToolSume" | base64
+echo -n "SGVsbG8gVG9vbFN1bWU=" | base64 --decode</div>
+
+      <div class="faq-box">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item active">
+          <div class="faq-question">Does this support UTF-8 characters and emojis? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">Yes! Unlike basic <code>btoa()</code> calls that fail on non-ASCII text, ToolSume uses <code>TextEncoder</code> and <code>TextDecoder</code> for full UTF-8 safety.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Are my strings or images sent to a server? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">Never. Everything runs 100% locally in your browser.</div>
+        </div>
+      </div>
+
+      <div class="share-section">
+        <span style="font-size:14px;font-weight:700;color:#cbd5e1;">Share this tool:</span>
+        <a class="share-btn share-wa" href="https://api.whatsapp.com/send?text=Free%20Base64%20Encode%20%26%20Decode%20Online%3A%20https%3A%2F%2Ftoolsume.com%2Fbase64-encode-decode" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a class="share-btn share-tw" href="https://twitter.com/intent/tweet?text=Free%20Base64%20Encode%20%26%20Decode%20Online%3A&url=https%3A%2F%2Ftoolsume.com%2Fbase64-encode-decode" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i> Twitter</a>
+        <button type="button" class="share-btn share-cp" id="copyShareBtn"><i class="fa-solid fa-link"></i> Copy Link</button>
+      </div>
+    </div>
+  </article>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      this.classList.add("active");
+      document.getElementById(this.getAttribute("data-tab")).classList.add("active");
+    });
+  });
+
+  const textInput = document.getElementById("textInput");
+  const textOutput = document.getElementById("textOutput");
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    bytes.forEach(b => bin += String.fromCharCode(b));
+    return btoa(bin);
+  }
+  function base64ToUtf8(b64) {
+    const bin = atob(b64.trim());
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+
+  document.getElementById("encodeBtn").addEventListener("click", () => {
+    if (!textInput.value) return;
+    try { textOutput.value = utf8ToBase64(textInput.value); }
+    catch (e) { alert("Encoding failed: " + e.message); }
+  });
+
+  document.getElementById("decodeBtn").addEventListener("click", () => {
+    if (!textInput.value.trim()) return;
+    try { textOutput.value = base64ToUtf8(textInput.value); }
+    catch (e) { alert("Invalid Base64 string: " + e.message); }
+  });
+
+  const copyTextBtn = document.getElementById("copyTextBtn");
+  copyTextBtn.addEventListener("click", () => {
+    if (!textOutput.value) return;
+    navigator.clipboard.writeText(textOutput.value).then(() => {
+      copyTextBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+      setTimeout(() => copyTextBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy Output', 2000);
+    });
+  });
+
+  document.getElementById("clearTextBtn").addEventListener("click", () => {
+    textInput.value = ""; textOutput.value = "";
+  });
+
+  // Image to Base64
+  const imgInput = document.getElementById("imgInput");
+  const imgB64Out = document.getElementById("imgB64Out");
+  imgInput.addEventListener("change", function () {
+    const f = this.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = e => {
+      imgB64Out.value = e.target.result;
+      document.getElementById("imgPreview").src = e.target.result;
+      document.getElementById("imgPreviewWrap").style.display = "block";
+    };
+    r.readAsDataURL(f);
+  });
+
+  document.getElementById("copyImgB64Btn").addEventListener("click", function () {
+    if (!imgB64Out.value) return;
+    navigator.clipboard.writeText(imgB64Out.value).then(() => {
+      const orig = this.innerHTML;
+      this.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+      setTimeout(() => this.innerHTML = orig, 2000);
+    });
+  });
+
+  document.getElementById("copyImgTagBtn").addEventListener("click", function () {
+    if (!imgB64Out.value) return;
+    navigator.clipboard.writeText(`<img src="${imgB64Out.value}" alt="image">`).then(() => {
+      const orig = this.innerHTML;
+      this.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+      setTimeout(() => this.innerHTML = orig, 2000);
+    });
+  });
+
+  document.querySelectorAll(".faq-question").forEach(q => {
+    q.addEventListener("click", function () { this.parentElement.classList.toggle("active"); });
+  });
+
+  const shareBtn = document.getElementById("copyShareBtn");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText("https://toolsume.com/base64-encode-decode").then(() => {
+        shareBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+        setTimeout(() => shareBtn.innerHTML = '<i class="fa-solid fa-link"></i> Copy Link', 2000);
+      });
+    });
+  }
+});
+</script>
+{% endblock %}

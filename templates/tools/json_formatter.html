@@ -1,0 +1,367 @@
+{% extends "base.html" %}
+
+{% block title %}JSON Formatter & Validator Online Free — Beautify, Minify & Fix JSON | ToolSume{% endblock %}
+{% block og_title %}JSON Formatter & Validator Online Free | ToolSume{% endblock %}
+{% block twitter_title %}JSON Formatter & Validator Online Free | ToolSume{% endblock %}
+
+{% block seo_description %}
+<meta name="description" content="Format, beautify, minify, and validate JSON online for free. Detect syntax errors with exact line messages, sort keys, choose indentation (2/4 spaces or tab), and download clean JSON. 100% private in your browser.">
+<meta name="keywords" content="json formatter online, json validator online, json beautifier, pretty print json, json minifier, fix invalid json, check json syntax online, json viewer">
+{% endblock %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://toolsume.com/"},
+        {"@type":"ListItem","position":2,"name":"Utility Tools","item":"https://toolsume.com/utility-tools/"},
+        {"@type":"ListItem","position":3,"name":"JSON Formatter & Validator","item":"https://toolsume.com/json-formatter"}
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "JSON Formatter & Validator — ToolSume",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All (Web Browser)",
+      "url": "https://toolsume.com/json-formatter",
+      "offers": {"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "description": "Free online JSON formatter, beautifier, minifier, and syntax validator. Runs 100% client-side in your browser."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I format and validate JSON online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste your raw or minified JSON into the input box on ToolSume and click 'Format / Beautify'. The tool validates syntax immediately, highlights errors if invalid, and produces cleanly indented JSON ready to copy or download."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my JSON data safe when using ToolSume?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, 100%. All JSON parsing, formatting, validation, and minifying happens locally in your browser using JavaScript. No API keys, tokens, or payloads are ever sent to any server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the most common JSON syntax errors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Common JSON errors include trailing commas after the last item in an object or array, single quotes instead of double quotes, unquoted object keys, and missing closing brackets or braces."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+.tool-page{width:min(1180px,calc(100% - 32px));margin:40px auto 80px}
+.seo-breadcrumbs{display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;margin-bottom:24px}
+.seo-breadcrumbs a{color:#94a3b8;text-decoration:none;transition:color .2s}
+.seo-breadcrumbs a:hover{color:#38bdf8}
+.seo-breadcrumbs .separator{color:#475569}
+.tool-header{text-align:center;margin-bottom:32px}
+.tool-header h1{font-size:clamp(24px,4vw,36px);font-weight:800;color:#f8fafc;margin:0 0 12px}
+.tool-header p{color:#94a3b8;font-size:16px;max-width:760px;margin:0 auto;line-height:1.6}
+
+.jf-box{background:rgba(15,23,42,.7);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:32px;box-shadow:0 20px 50px rgba(0,0,0,.4);backdrop-filter:blur(16px)}
+.options-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:14px 18px;background:rgba(2,6,23,.5);border:1px solid rgba(255,255,255,.06);border-radius:14px;margin-bottom:18px}
+.opt-group{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.opt-label{font-size:13px;font-weight:600;color:#cbd5e1;display:flex;align-items:center;gap:8px;cursor:pointer}
+.opt-select{background:rgba(15,23,42,.95);border:1px solid rgba(255,255,255,.12);color:#f8fafc;border-radius:8px;padding:6px 10px;font-size:13px}
+.btn-upload{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,.15);border:1px dashed rgba(37,99,235,.4);color:#93c5fd;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600}
+
+.status-banner{display:none;padding:12px 16px;border-radius:12px;font-size:13.5px;font-weight:600;margin-bottom:16px}
+.status-valid{display:block;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.35);color:#4ade80}
+.status-invalid{display:block;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.35);color:#f87171}
+
+.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}
+@media(max-width:768px){.io-grid{grid-template-columns:1fr}}
+.io-pane label{display:block;font-size:13px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.io-pane textarea{width:100% !important;max-width:100% !important;height:340px;background:rgba(2,6,23,.82) !important;border:1px solid rgba(255,255,255,.1) !important;border-radius:14px !important;color:#e2e8f0 !important;font-family:'Courier New',monospace;font-size:13px;line-height:1.55;padding:15px;resize:vertical;outline:none;box-sizing:border-box}
+.io-pane textarea:focus{border-color:#38bdf8 !important;box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+
+.stats-bar{display:flex;flex-wrap:wrap;gap:16px;padding:12px 18px;background:rgba(2,6,23,.45);border:1px solid rgba(255,255,255,.06);border-radius:12px;margin-bottom:16px;font-size:13px;color:#94a3b8}
+.stats-bar b{color:#38bdf8}
+
+.action-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#2563eb,#0284c7);color:#fff;font-weight:700;padding:12px 22px;border-radius:12px;border:none;cursor:pointer;font-size:14px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+.btn-sec{display:inline-flex;align-items:center;gap:8px;background:rgba(51,65,85,.8);color:#cbd5e1;padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.1);cursor:pointer;font-size:14px;font-weight:600}
+.btn-dl{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:700;padding:12px 20px;border-radius:12px;border:none;cursor:pointer;font-size:14px}
+.btn-clear{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#94a3b8;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.08);cursor:pointer;font-size:13px}
+
+.related-cluster{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);align-items:center}
+.related-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:#7dd3fc;font-size:13px;font-weight:600;text-decoration:none;transition:all .2s}
+.related-pill:hover{background:rgba(56,189,248,.2);color:#fff}
+
+.tool-article{width:min(1000px,calc(100% - 32px));margin:70px auto 90px}
+.tool-article .article-card{background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.12);border-radius:24px;padding:38px;box-shadow:0 22px 55px rgba(0,0,0,.16)}
+.tool-article .article-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;color:#93c5fd;background:rgba(59,130,246,.10);border:1px solid rgba(96,165,250,.16);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.tool-article h2{color:#f8fafc;font-size:26px;line-height:1.3;margin:32px 0 14px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:8px}
+.tool-article h2:first-of-type{margin-top:8px}
+.tool-article p,.tool-article li{color:#94a3b8;font-size:15px;line-height:1.85}
+.tool-article ul{margin:12px 0 20px 24px}
+.tool-article li{margin-bottom:8px}
+.code-block{background:rgba(2,6,23,.9);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px 20px;font-family:'Courier New',monospace;font-size:13px;color:#7dd3fc;margin:12px 0 20px;overflow-x:auto;white-space:pre}
+
+.faq-box{margin-top:36px}
+.faq-item{border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:12px;overflow:hidden;background:rgba(15,23,42,.4)}
+.faq-question{padding:18px 22px;font-weight:700;color:#f8fafc;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.faq-question:hover{color:#38bdf8}
+.faq-answer{padding:0 22px 18px;color:#94a3b8;font-size:14.5px;line-height:1.75;display:none}
+.faq-item.active .faq-answer{display:block}
+.faq-item.active .faq-question i{transform:rotate(180deg)}
+
+.share-section{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.share-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;color:#fff;text-decoration:none;transition:opacity .2s}
+.share-btn:hover{opacity:.88}
+.share-wa{background:#25d366}
+.share-tw{background:#1da1f2}
+.share-cp{background:#475569;cursor:pointer;border:none}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="tool-page">
+  <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="separator">›</span>
+    <a href="/utility-tools/">Utility Tools</a><span class="separator">›</span>
+    <span>JSON Formatter &amp; Validator</span>
+  </nav>
+
+  <div class="tool-header">
+    <div style="background:rgba(245,158,11,.12);color:#fbbf24;display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;font-size:28px;margin-bottom:16px;">
+      <i class="fa-solid fa-code"></i>
+    </div>
+    <h1>JSON Formatter &amp; Validator Online</h1>
+    <p>Beautify, minify, validate, and sort keys in any JSON string or file instantaneously. 100% client-side — your API responses and payloads never leave your browser.</p>
+  </div>
+
+  <div class="jf-box">
+    <div class="options-row">
+      <div class="opt-group">
+        <input type="file" id="fileInput" accept=".json,.txt" style="display:none">
+        <label class="btn-upload" for="fileInput"><i class="fa-solid fa-file-arrow-up"></i> Upload .json</label>
+        <label class="opt-label">
+          Indent:
+          <select id="indentSelect" class="opt-select">
+            <option value="2">2 Spaces</option>
+            <option value="4">4 Spaces</option>
+            <option value="tab">Tab</option>
+          </select>
+        </label>
+        <label class="opt-label"><input type="checkbox" id="sortKeys"> Sort keys A–Z</label>
+      </div>
+      <span style="font-size:12px;color:#64748b;"><i class="fa-solid fa-shield-halved" style="color:#4ade80;"></i> Processed locally</span>
+    </div>
+
+    <div id="statusBanner" class="status-banner"></div>
+
+    <div class="io-grid">
+      <div class="io-pane">
+        <label><i class="fa-solid fa-arrow-right-to-bracket"></i>&nbsp; Raw / Unformatted JSON</label>
+        <textarea id="jsonInput" placeholder='Paste JSON here...&#10;&#10;{"name":"ToolSume","tools":["JSON","CSV","TSV"],"free":true}'></textarea>
+      </div>
+      <div class="io-pane">
+        <label><i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Formatted Output</label>
+        <textarea id="jsonOutput" placeholder="Formatted or minified JSON will appear here..." readonly></textarea>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <span>Input size: <b id="inSize">0 B</b></span>
+      <span>Output size: <b id="outSize">0 B</b></span>
+      <span>Top-level type: <b id="rootType">-</b></span>
+      <span>Keys / Items: <b id="itemCount">0</b></span>
+    </div>
+
+    <div class="action-row">
+      <button type="button" class="btn-primary" id="formatBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Format / Beautify</button>
+      <button type="button" class="btn-sec" id="minifyBtn"><i class="fa-solid fa-minimize"></i> Minify</button>
+      <button type="button" class="btn-sec" id="validateBtn"><i class="fa-solid fa-check-double"></i> Validate</button>
+      <button type="button" class="btn-sec" id="copyBtn"><i class="fa-regular fa-copy"></i> Copy</button>
+      <button type="button" class="btn-dl" id="dlBtn"><i class="fa-solid fa-download"></i> Download .json</button>
+      <button type="button" class="btn-clear" id="clearBtn"><i class="fa-solid fa-trash-can"></i> Clear</button>
+    </div>
+
+    <div class="related-cluster">
+      <span style="font-size:13px;color:#94a3b8;font-weight:600;">Related JSON &amp; Data Tools:</span>
+      <a href="/json-to-csv" class="related-pill"><i class="fa-solid fa-code"></i> JSON to CSV Converter</a>
+      <a href="/csv-to-json" class="related-pill"><i class="fa-solid fa-file-code"></i> CSV to JSON Converter</a>
+      <a href="/base64-encode-decode" class="related-pill"><i class="fa-solid fa-lock"></i> Base64 Encode / Decode</a>
+    </div>
+  </div>
+
+  <article class="tool-article">
+    <div class="article-card">
+      <span class="article-badge"><i class="fa-solid fa-book-open"></i> JSON Formatting &amp; Validation Guide</span>
+
+      <h2>Common JSON Syntax Errors (and How to Fix Them)</h2>
+      <ul>
+        <li><strong>Trailing commas:</strong> Remove any comma after the last property in an object (<code>{"a": 1,}</code> → <code>{"a": 1}</code>).</li>
+        <li><strong>Single quotes:</strong> JSON strictly requires double quotes (<code>"key": "value"</code>), never single quotes.</li>
+        <li><strong>Unquoted keys:</strong> Every property name must be wrapped in double quotes.</li>
+        <li><strong>Comments:</strong> Standard JSON does not allow <code>//</code> or <code>/* */</code> comments.</li>
+      </ul>
+
+      <h2>Format JSON from the Command Line</h2>
+      <div class="code-block"># Python built-in pretty printer
+python -m json.tool input.json output.json
+
+# Using jq
+jq . input.json</div>
+
+      <div class="faq-box">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item active">
+          <div class="faq-question">What is the difference between Beautify and Minify? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">Beautify adds line breaks and indentation so humans can read and debug JSON easily. Minify removes all whitespace and newlines to reduce payload size for APIs and production configs.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Can I sort JSON keys alphabetically? <i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-answer">Yes! Check the 'Sort keys A–Z' option before clicking Format / Beautify to recursively sort object keys for easy diffing.</div>
+        </div>
+      </div>
+
+      <div class="share-section">
+        <span style="font-size:14px;font-weight:700;color:#cbd5e1;">Share this tool:</span>
+        <a class="share-btn share-wa" href="https://api.whatsapp.com/send?text=Free%20JSON%20Formatter%20%26%20Validator%20Online%3A%20https%3A%2F%2Ftoolsume.com%2Fjson-formatter" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a class="share-btn share-tw" href="https://twitter.com/intent/tweet?text=Format%20%26%20validate%20JSON%20online%20free%3A&url=https%3A%2F%2Ftoolsume.com%2Fjson-formatter" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i> Twitter</a>
+        <button type="button" class="share-btn share-cp" id="copyShareBtn"><i class="fa-solid fa-link"></i> Copy Link</button>
+      </div>
+    </div>
+  </article>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const jsonInput = document.getElementById("jsonInput");
+  const jsonOutput = document.getElementById("jsonOutput");
+  const statusBanner = document.getElementById("statusBanner");
+  const indentSelect = document.getElementById("indentSelect");
+  const sortKeysCheck = document.getElementById("sortKeys");
+  const fileInput = document.getElementById("fileInput");
+
+  function fmtBytes(str) {
+    const b = new TextEncoder().encode(str).length;
+    return b < 1024 ? b + " B" : (b / 1024).toFixed(1) + " KB";
+  }
+
+  function sortObjectDeep(val) {
+    if (Array.isArray(val)) return val.map(sortObjectDeep);
+    if (val !== null && typeof val === "object") {
+      const sorted = {};
+      Object.keys(val).sort().forEach(k => { sorted[k] = sortObjectDeep(val[k]); });
+      return sorted;
+    }
+    return val;
+  }
+
+  function showStatus(ok, msg) {
+    statusBanner.className = "status-banner " + (ok ? "status-valid" : "status-invalid");
+    statusBanner.textContent = (ok ? "✓ " : "✗ ") + msg;
+  }
+
+  function parseAndUpdate(mode) {
+    const raw = jsonInput.value.trim();
+    document.getElementById("inSize").textContent = fmtBytes(jsonInput.value);
+    if (!raw) {
+      showStatus(false, "Please paste JSON data first.");
+      return;
+    }
+    try {
+      let parsed = JSON.parse(raw);
+      if (sortKeysCheck.checked) parsed = sortObjectDeep(parsed);
+
+      const isArr = Array.isArray(parsed);
+      document.getElementById("rootType").textContent = isArr ? "Array" : (parsed === null ? "null" : typeof parsed);
+      document.getElementById("itemCount").textContent = isArr ? parsed.length : (parsed && typeof parsed === "object" ? Object.keys(parsed).length : 1);
+
+      let out = "";
+      if (mode === "minify") {
+        out = JSON.stringify(parsed);
+        jsonOutput.value = out;
+        showStatus(true, "Valid JSON — Minified successfully.");
+      } else if (mode === "validate") {
+        showStatus(true, "Valid JSON! No syntax errors detected.");
+        return;
+      } else {
+        const iv = indentSelect.value;
+        const space = iv === "tab" ? "\t" : parseInt(iv, 10);
+        out = JSON.stringify(parsed, null, space);
+        jsonOutput.value = out;
+        showStatus(true, "Valid JSON — Formatted successfully.");
+      }
+      document.getElementById("outSize").textContent = fmtBytes(out);
+    } catch (e) {
+      showStatus(false, "Invalid JSON: " + e.message);
+      if (mode !== "validate") jsonOutput.value = "";
+      document.getElementById("outSize").textContent = "0 B";
+    }
+  }
+
+  document.getElementById("formatBtn").addEventListener("click", () => parseAndUpdate("format"));
+  document.getElementById("minifyBtn").addEventListener("click", () => parseAndUpdate("minify"));
+  document.getElementById("validateBtn").addEventListener("click", () => parseAndUpdate("validate"));
+
+  fileInput.addEventListener("change", function () {
+    const f = this.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = e => { jsonInput.value = e.target.result; parseAndUpdate("format"); };
+    r.readAsText(f, "UTF-8");
+  });
+
+  const copyBtn = document.getElementById("copyBtn");
+  copyBtn.addEventListener("click", () => {
+    if (!jsonOutput.value) return;
+    navigator.clipboard.writeText(jsonOutput.value).then(() => {
+      copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+      setTimeout(() => copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy', 2000);
+    });
+  });
+
+  document.getElementById("dlBtn").addEventListener("click", () => {
+    if (!jsonOutput.value) return;
+    const blob = new Blob([jsonOutput.value], { type: "application/json;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "formatted.json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    jsonInput.value = ""; jsonOutput.value = "";
+    statusBanner.className = "status-banner";
+    document.getElementById("inSize").textContent = "0 B";
+    document.getElementById("outSize").textContent = "0 B";
+    document.getElementById("rootType").textContent = "-";
+    document.getElementById("itemCount").textContent = "0";
+  });
+
+  document.querySelectorAll(".faq-question").forEach(q => {
+    q.addEventListener("click", function () { this.parentElement.classList.toggle("active"); });
+  });
+
+  const shareBtn = document.getElementById("copyShareBtn");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText("https://toolsume.com/json-formatter").then(() => {
+        shareBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+        setTimeout(() => shareBtn.innerHTML = '<i class="fa-solid fa-link"></i> Copy Link', 2000);
+      });
+    });
+  }
+});
+</script>
+{% endblock %}

@@ -201,6 +201,8 @@ Allow: /image-to-pdf-under-100kb
 Allow: /age-calculator
 Allow: /image-dpi-converter
 Allow: /remove-duplicate-lines
+Allow: /json-formatter
+Allow: /base64-encode-decode
 Allow: /image-to-text
 Allow: /remove-empty-lines
 
@@ -347,6 +349,16 @@ def convert_image_dpi():
             pass
 
 
+@app.route("/json-formatter")
+def json_formatter():
+    return render_template("tools/json_formatter.html")
+
+
+@app.route("/base64-encode-decode")
+def base64_encode_decode():
+    return render_template("tools/base64_encode_decode.html")
+
+
 @app.route("/remove-duplicate-lines")
 def remove_duplicate_lines():
     return render_template("tools/remove_duplicate_lines.html")
@@ -438,6 +450,8 @@ def sitemap():
         ("age-calculator", "0.9", "weekly"),
         ("image-dpi-converter", "0.9", "weekly"),
         ("remove-duplicate-lines", "0.9", "weekly"),
+        ("json-formatter", "0.9", "weekly"),
+        ("base64-encode-decode", "0.9", "weekly"),
         ("case-converter", "0.9", "weekly"),
         ("csv-to-json", "0.9", "weekly"),
         ("json-to-csv", "0.9", "weekly"),
