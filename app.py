@@ -199,10 +199,13 @@ Allow: /compress-pdf
 Allow: /compress-pdf-to-100kb-200kb
 Allow: /image-to-pdf-under-100kb
 Allow: /age-calculator
+Allow: /image-dpi-converter
+Allow: /remove-duplicate-lines
 Allow: /image-to-text
 Allow: /remove-empty-lines
 
 Disallow: /compress-image$
+Disallow: /convert-image-dpi$
 Disallow: /remove-background$
 Disallow: /convert-pdf$
 Disallow: /convert-word$
@@ -283,6 +286,71 @@ def llms_txt():
 
 
 # ================= REMOVE EMPTY LINES =================
+
+@app.route("/image-dpi-converter")
+def image_dpi_converter():
+    return render_template("tools/image_dpi_converter.html")
+
+
+@app.route("/convert-image-dpi", methods=["POST"])
+def convert_image_dpi():
+    if "image" not in request.files:
+        return jsonify({"success": False, "message": "No image uploaded."}), 400
+
+    file = request.files["image"]
+    if file.filename == "":
+        return jsonify({"success": False, "message": "No file selected."}), 400
+
+    try:
+        target_dpi = int(request.form.get("dpi", 300))
+        target_dpi = max(72, min(target_dpi, 1200))
+    except (ValueError, TypeError):
+        target_dpi = 300
+
+    filename = safe_filename(file.filename)
+    input_path = os.path.join(UPLOAD_FOLDER, filename)
+    file.save(input_path)
+
+    try:
+        img = Image.open(input_path)
+        orig_ext = os.path.splitext(filename)[1].lower()
+        out_format = "PNG" if orig_ext == ".png" else "JPEG"
+        if out_format == "JPEG" and img.mode in ("RGBA", "P"):
+            img = img.convert("RGB")
+
+        buffer = io.BytesIO()
+        if out_format == "PNG":
+            img.save(buffer, format="PNG", dpi=(target_dpi, target_dpi))
+            mime = "image/png"
+            ext = ".png"
+        else:
+            img.save(buffer, format="JPEG", quality=95, optimize=True, dpi=(target_dpi, target_dpi))
+            mime = "image/jpeg"
+            ext = ".jpg"
+
+        buffer.seek(0)
+        base_name = os.path.splitext(os.path.basename(file.filename) or "image")[0]
+        return send_file(
+            buffer,
+            as_attachment=True,
+            download_name=f"{base_name}_{target_dpi}dpi{ext}",
+            mimetype=mime,
+        )
+    except Exception as e:
+        logger.error("Convert image DPI error: %s", e)
+        return jsonify({"success": False, "message": "Failed to convert image DPI."}), 500
+    finally:
+        try:
+            if os.path.exists(input_path):
+                os.remove(input_path)
+        except OSError:
+            pass
+
+
+@app.route("/remove-duplicate-lines")
+def remove_duplicate_lines():
+    return render_template("tools/remove_duplicate_lines.html")
+
 
 @app.route("/age-calculator")
 def age_calculator():
@@ -368,6 +436,8 @@ def sitemap():
         ("word-counter", "0.7", "monthly"),
         ("text-diff-checker", "0.9", "weekly"),
         ("age-calculator", "0.9", "weekly"),
+        ("image-dpi-converter", "0.9", "weekly"),
+        ("remove-duplicate-lines", "0.9", "weekly"),
         ("case-converter", "0.9", "weekly"),
         ("csv-to-json", "0.9", "weekly"),
         ("json-to-csv", "0.9", "weekly"),
